@@ -1,0 +1,1319 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jose Aguirre — Dirección Creativa, Identidad y Sistemas Visuales</title>
+
+    <!-- Google Fonts: Syne (Display Wide) + Inter (Neo-grotesque Body) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        obsidian: '#08080A',
+                        surface: '#111115',
+                        elevated: '#18181D',
+                        crisp: '#FFFFFF',
+                        silver: '#A1A1AA',
+                        ash: '#71717A',
+                        accent: {
+                            DEFAULT: '#E4E4E7',
+                            hover: '#FFFFFF'
+                        },
+                        hairline: '#222228'
+                    },
+                    fontFamily: {
+                        sans: ['"Inter"', 'Helvetica Neue', 'Arial', 'sans-serif'],
+                        display: ['"Syne"', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #08080A;
+            color: #FFFFFF;
+            font-family: 'Inter', 'Helvetica Neue', Arial, sans-serif;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        h1, h2, .font-display {
+            font-family: 'Syne', sans-serif;
+            letter-spacing: -0.02em;
+        }
+
+        /* Respaldo atmosférico oscuro monocromático para el Hero Showreel */
+        .hero-fallback-bg {
+            background: radial-gradient(circle at 25% 30%, #1C1C22 0%, #08080A 68%, #040405 100%);
+            background-size: 200% 200%;
+            animation: subtleShift 14s ease-in-out infinite alternate;
+        }
+
+        @keyframes subtleShift {
+            0% { background-position: 0% 50%; }
+            100% { background-position: 100% 50%; }
+        }
+
+        /* Tarjetas editoriales verticales 4:5 estilo mosaico full-bleed */
+        .project-card {
+            position: relative;
+            overflow: hidden;
+            background-color: #111115;
+            transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .project-card img.cover-photo {
+            transition: transform 0.85s cubic-bezier(0.16, 1, 0.3, 1), filter 0.55s ease;
+        }
+
+        .project-card:hover img.cover-photo {
+            transform: scale(1.06);
+            filter: brightness(0.45) contrast(1.08);
+        }
+
+        .project-card .brand-logo-overlay {
+            transition: opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1), transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), filter 0.4s ease;
+        }
+
+        .project-card:hover .brand-logo-overlay {
+            opacity: 0.14;
+            transform: scale(0.95);
+            filter: blur(1px);
+        }
+
+        .project-card .hover-pitch {
+            opacity: 0;
+            transform: translateY(8px);
+            transition: opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1), transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .project-card:hover .hover-pitch {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Transición entre vista principal y vista detallada de proyecto */
+        .view-transition {
+            animation: viewFade 0.42s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes viewFade {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        ::selection {
+            background-color: #FFFFFF;
+            color: #08080A;
+        }
+
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #08080A;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #27272F;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #71717A;
+        }
+    </style>
+</head>
+<body class="bg-obsidian text-crisp">
+
+    <!-- =========================================================
+         BARRA DE NAVEGACIÓN SUPERIOR FIJA (STICKY HEADER)
+    ========================================================== -->
+    <header class="fixed top-0 left-0 right-0 z-50 bg-[#08080A]/85 backdrop-blur-md border-b border-[#222228]">
+        <div class="max-w-7xl mx-auto px-5 sm:px-8 h-20 flex items-center justify-between gap-4">
+            
+            <!-- Izquierda: Logotipo Oficial 'AGUIRRE_LOGO.png' / wordmark 'aguirre.' como Back to Home -->
+            <a href="#" onclick="showHome(event)" class="flex items-center select-none group py-1.5 transition-transform duration-300 hover:scale-[1.02] shrink-0" aria-label="Volver al Inicio — Jose Aguirre" title="Inicio — Jose Aguirre">
+                <img 
+                    src="AGUIRRE_LOGO.png" 
+                    alt="Jose Aguirre" 
+                    style="mix-blend-mode: lighten;"
+                    class="h-10 sm:h-11 w-auto object-contain"
+                    onerror="this.style.display='none'; document.getElementById('logoTypographicFallback').classList.remove('hidden');"
+                >
+                <span id="logoTypographicFallback" class="hidden inline-flex items-baseline text-crisp font-bold text-2xl tracking-tight">
+                    aguirre<span class="text-silver">.</span>
+                </span>
+            </a>
+            <!-- Centro: 5 enlaces principales -->
+            <nav aria-label="Navegación Principal" class="hidden md:flex items-center gap-7 lg:gap-8 text-sm font-medium text-silver">
+                <a href="#portafolio" onclick="navigateToSection(event, 'portafolio')" class="hover:text-crisp transition-colors py-2">Portafolio</a>
+                <a href="#sobre-mi" onclick="navigateToSection(event, 'sobre-mi')" class="hover:text-crisp transition-colors py-2">Sobre mí</a>
+                <a href="#especialidad" onclick="navigateToSection(event, 'especialidad')" class="hover:text-crisp transition-colors py-2">Especialidad</a>
+                <a href="#manejo-marca" onclick="navigateToSection(event, 'manejo-marca')" class="hover:text-crisp transition-colors py-2">Manejo de Marca</a>
+                <a href="#contacto" onclick="navigateToSection(event, 'contacto')" class="hover:text-crisp transition-colors py-2">Contacto</a>
+            </nav>
+
+            <!-- Derecha: 3 Iconos (Instagram, Correo, LinkedIn) + Botón de menú móvil -->
+            <div class="flex items-center gap-3 sm:gap-4 shrink-0">
+                <a href="https://www.instagram.com/aguirre.wrk" target="_blank" rel="noopener noreferrer" aria-label="Instagram de Jose Aguirre" title="Instagram @aguirre.wrk" class="p-2 rounded-full text-silver hover:text-crisp hover:bg-surface/80 transition-colors">
+                    <svg class="w-4 h-4 sm:w-[18px] sm:h-[18px]" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+                        <rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect>
+                        <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                        <line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line>
+                    </svg>
+                </a>
+                <a href="mailto:the.aguirre.wrk@gmail.com" aria-label="Enviar correo a Jose Aguirre" title="the.aguirre.wrk@gmail.com" class="p-2 rounded-full text-silver hover:text-crisp hover:bg-surface/80 transition-colors">
+                    <svg class="w-4 h-4 sm:w-[18px] sm:h-[18px]" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+                        <rect width="20" height="16" x="2" y="4" rx="2"></rect>
+                        <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+                    </svg>
+                </a>
+                <a href="https://www.linkedin.com/in/aguirrejoseroberto" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn de Jose Aguirre" title="LinkedIn /in/aguirrejoseroberto" class="p-2 rounded-full text-silver hover:text-crisp hover:bg-surface/80 transition-colors">
+                    <svg class="w-4 h-4 sm:w-[18px] sm:h-[18px]" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+                        <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+                        <rect width="4" height="12" x="2" y="9"></rect>
+                        <circle cx="4" cy="4" r="2"></circle>
+                    </svg>
+                </a>
+
+                <!-- Botón de menú móvil -->
+                <button type="button" onclick="toggleMobileMenu()" aria-label="Abrir menú" class="md:hidden p-2 rounded-full bg-surface border border-hairline text-crisp hover:border-crisp/40 transition-colors ml-1">
+                    <svg id="mobileMenuIconOpen" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16"></path>
+                    </svg>
+                    <svg id="mobileMenuIconClose" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Panel desplegable móvil -->
+        <div id="mobileMenuPanel" class="hidden md:hidden bg-obsidian/95 backdrop-blur-lg border-b border-hairline px-6 py-5 space-y-3">
+            <a href="#portafolio" onclick="navigateToSection(event, 'portafolio'); toggleMobileMenu(false);" class="block py-2 text-base font-medium text-silver hover:text-crisp">Portafolio</a>
+            <a href="#sobre-mi" onclick="navigateToSection(event, 'sobre-mi'); toggleMobileMenu(false);" class="block py-2 text-base font-medium text-silver hover:text-crisp">Sobre mí</a>
+            <a href="#especialidad" onclick="navigateToSection(event, 'especialidad'); toggleMobileMenu(false);" class="block py-2 text-base font-medium text-silver hover:text-crisp">Especialidad</a>
+            <a href="#manejo-marca" onclick="navigateToSection(event, 'manejo-marca'); toggleMobileMenu(false);" class="block py-2 text-base font-medium text-silver hover:text-crisp">Manejo de Marca</a>
+            <a href="#contacto" onclick="navigateToSection(event, 'contacto'); toggleMobileMenu(false);" class="block py-2 text-base font-medium text-silver hover:text-crisp">Contacto</a>
+        </div>
+    </header>
+
+    <!-- =========================================================
+         VISTA 1: INICIO (HOME VIEW)
+    ========================================================== -->
+    <main id="homeView" class="pt-20">
+
+        <!-- BANNER PRINCIPAL (HERO SHOWREEL EN BUCLE — SIN BARRA DIVISORIA INFERIOR) -->
+        <section class="relative w-full min-h-[88vh] flex items-center justify-center overflow-hidden hero-fallback-bg">
+            
+            <!-- Video Showreel en bucle -->
+            <video 
+                id="heroShowreelVideo"
+                class="absolute inset-0 w-full h-full object-cover pointer-events-none grayscale contrast-110"
+                src="showreel.mp4"
+                autoplay 
+                loop 
+                muted 
+                playsinline
+                poster="https://images.unsplash.com/photo-1508344928928-7165b67de128?auto=format&fit=crop&w=1600&q=80"
+                onerror="this.style.display='none';"
+            ></video>
+
+            <!-- Degradado editorial oscuro para contraste tipográfico -->
+            <div class="absolute inset-0 pointer-events-none bg-gradient-to-b from-obsidian/70 via-obsidian/75 to-obsidian"></div>
+
+            <!-- Contenido Central del Banner -->
+            <div class="relative z-10 max-w-4xl mx-auto px-6 text-center py-20">
+                <span class="inline-block text-[11px] sm:text-xs font-semibold tracking-[0.22em] uppercase text-silver mb-5">
+                    PORTAFOLIO DE AUTOR • DIRECCIÓN CREATIVA
+                </span>
+
+                <h1 class="text-4xl sm:text-6xl md:text-7xl font-bold text-crisp leading-[1.08] tracking-tight mb-6">
+                    Jose Aguirre
+                </h1>
+
+                <p class="text-base sm:text-xl md:text-2xl text-silver font-light leading-relaxed max-w-2xl mx-auto mb-10">
+                    Dirección Creativa, Identidad de Marca, Lettering y Sistemas Visuales con enfoque estratégico.
+                </p>
+
+                <!-- Dos botones en forma de píldora redondeada -->
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                    <a href="#portafolio" class="w-full sm:w-auto px-8 py-4 rounded-full bg-crisp hover:bg-accent text-obsidian font-semibold text-sm tracking-wide transition-all duration-300 shadow-lg shadow-black/50">
+                        Explorar Portafolio
+                    </a>
+                    <a href="#contacto" class="w-full sm:w-auto px-8 py-4 rounded-full bg-surface/80 backdrop-blur-md hover:bg-elevated text-crisp border border-hairline hover:border-crisp/40 font-semibold text-sm tracking-wide transition-all duration-300 shadow-lg shadow-black/50">
+                        Iniciar Proyecto
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             SECCIÓN #portafolio: CUADRÍCULA FULL-BLEED 4x3 (4:5 SIN MÁRGENES LATERALES)
+        ========================================================== -->
+        <section id="portafolio" class="w-full bg-obsidian">
+            <!-- Mosaico edge-to-edge sin espacio vacío a los lados: 2 cols móvil, 3 cols tablet, 4 cols escritorio (12 proyectos = 4x3 simétrico) -->
+            <div id="portfolioGrid" class="w-full grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-1.5 sm:gap-2 p-1.5 sm:p-2">
+                <!-- Se renderiza dinámicamente desde el arreglo `projectsData` -->
+            </div>
+        </section>
+
+        <!-- =========================================================
+             SECCIÓN #sobre-mi: PRESENTACIÓN EDITORIAL MONOCROMÁTICA
+        ========================================================== -->
+        <section id="sobre-mi" class="relative w-full py-24 sm:py-32 bg-obsidian border-t border-hairline overflow-hidden">
+            <!-- Logo/Firma oficial de fondo con transparencia sutil -->
+            <div class="pointer-events-none select-none absolute inset-0 flex items-center justify-center overflow-hidden opacity-[0.07]">
+                <img 
+                    src="AGUIRRE_LOGO.png" 
+                    alt="" 
+                    aria-hidden="true"
+                    style="mix-blend-mode: lighten;"
+                    class="w-[125%] sm:w-[95%] max-w-6xl h-auto object-contain"
+                >
+            </div>
+
+            <div class="relative z-10 max-w-7xl mx-auto px-6">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+                    
+                    <!-- Columna Izquierda: Introducción de Autor -->
+                    <div class="lg:col-span-4 space-y-5 order-2 lg:order-1">
+                        <span class="inline-block text-xs font-medium tracking-[0.2em] uppercase text-silver">
+                            Hola, soy
+                        </span>
+                        <h2 class="text-4xl sm:text-5xl font-bold text-crisp tracking-tight leading-[1.02] uppercase">
+                            Jose<br>Aguirre
+                        </h2>
+                        <p class="text-xs font-semibold tracking-[0.18em] uppercase text-crisp/90">
+                            Director Creativo &amp; Diseñador de Marca
+                        </p>
+                        <p class="text-sm sm:text-base text-silver font-light leading-relaxed max-w-sm">
+                            Construyo identidades, lettering y sistemas visuales con enfoque estratégico. No diseño por estética vacía: cada proyecto parte del diagnóstico, el orden y la intención de negocio.
+                        </p>
+                        <div class="flex items-center gap-2.5 pt-2 text-xs text-silver">
+                            <span class="w-2 h-2 rounded-full bg-crisp"></span>
+                            <span>Disponible para proyectos • Hermosillo, Sonora</span>
+                        </div>
+                    </div>
+
+                    <!-- Columna Central: Retrato Editorial Limpio 4:5 -->
+                    <div class="lg:col-span-5 flex justify-center order-1 lg:order-2">
+                        <div class="relative w-full max-w-sm aspect-[4/5] rounded-2xl overflow-hidden bg-surface border border-hairline shadow-2xl">
+                            <img 
+                                src="RETRATO_AGUIRRE.jpg" 
+                                onerror="this.src='https://placehold.co/900x1125/111115/ffffff?text=Jose+Aguirre'"
+                                alt="Jose Aguirre — Director Creativo" 
+                                class="w-full h-full object-cover grayscale contrast-110"
+                            >
+                            <div class="absolute inset-0 bg-gradient-to-t from-obsidian/55 via-transparent to-transparent pointer-events-none"></div>
+                        </div>
+                    </div>
+
+                    <!-- Columna Derecha: Métricas Limpias / Validación -->
+                    <div class="lg:col-span-3 flex lg:flex-col justify-between lg:justify-center gap-6 lg:gap-8 order-3 border-t lg:border-t-0 lg:border-l border-hairline pt-8 lg:pt-0 lg:pl-8">
+                        <div>
+                            <span class="block text-3xl sm:text-4xl font-bold text-crisp tracking-tight">4+</span>
+                            <span class="block text-[11px] uppercase tracking-[0.14em] text-silver mt-1">Años de experiencia</span>
+                        </div>
+                        <div>
+                            <span class="block text-3xl sm:text-4xl font-bold text-crisp tracking-tight">12+</span>
+                            <span class="block text-[11px] uppercase tracking-[0.14em] text-silver mt-1">Proyectos destacados</span>
+                        </div>
+                        <div>
+                            <span class="block text-3xl sm:text-4xl font-bold text-crisp tracking-tight">LAMP</span>
+                            <span class="block text-[11px] uppercase tracking-[0.14em] text-silver mt-1">Jersey oficial 2026-27</span>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             SECCIÓN #especialidad (SIN NUMERACIÓN Y SIN REDES SOCIALES)
+        ========================================================== -->
+        <section id="especialidad" class="py-24 sm:py-28 bg-surface border-t border-b border-hairline">
+            <div class="max-w-7xl mx-auto px-6">
+                <div class="max-w-2xl mb-14 fade-in-up">
+                    <h2 class="text-3xl sm:text-5xl font-semibold text-crisp tracking-tight mb-4">
+                        Especialidad
+                    </h2>
+                    <p class="text-base sm:text-lg text-silver font-light leading-relaxed">
+                        Arquitectura visual y conceptualización estratégica diseñada para posicionar marcas con autoridad, distinción tipográfica y rigor formal.
+                    </p>
+                </div>
+
+                <!-- 4 Columnas limpias sin numeración -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                    
+                    <div class="fade-in-up p-7 rounded-2xl bg-obsidian border border-hairline hover:border-crisp/30 transition-colors">
+                        <h3 class="text-lg sm:text-xl font-semibold text-crisp mb-3">
+                            Dirección Creativa
+                        </h3>
+                        <p class="text-sm text-silver font-light leading-relaxed">
+                            Diagnóstico estratégico, narrativa visual y supervisión estética integral para marcas, proyectos culturales y lanzamientos de alto impacto.
+                        </p>
+                    </div>
+
+                    <div class="fade-in-up p-7 rounded-2xl bg-obsidian border border-hairline hover:border-crisp/30 transition-colors">
+                        <h3 class="text-lg sm:text-xl font-semibold text-crisp mb-3">
+                            Identidad de Marca y Branding
+                        </h3>
+                        <p class="text-sm text-silver font-light leading-relaxed">
+                            Construcción de identidad corporativa y de autor: logotipos, sistemas cromáticos, jerarquía tipográfica y manuales normativos escalables.
+                        </p>
+                    </div>
+
+                    <div class="fade-in-up p-7 rounded-2xl bg-obsidian border border-hairline hover:border-crisp/30 transition-colors">
+                        <h3 class="text-lg sm:text-xl font-semibold text-crisp mb-3">
+                            Lettering y Tipografía
+                        </h3>
+                        <p class="text-sm text-silver font-light leading-relaxed">
+                            Diseño tipográfico a medida, caligrafía expresiva, numeración deportiva y firmas gráficas únicas con trazo vectorial de alta precisión.
+                        </p>
+                    </div>
+
+                    <div class="fade-in-up p-7 rounded-2xl bg-obsidian border border-hairline hover:border-crisp/30 transition-colors">
+                        <h3 class="text-lg sm:text-xl font-semibold text-crisp mb-3">
+                            Sistemas Visuales
+                        </h3>
+                        <p class="text-sm text-silver font-light leading-relaxed">
+                            Desarrollo de lenguajes gráficos modulares, retículas editoriales, empaques, señalética e indumentaria con coherencia absoluta.
+                        </p>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             SECCIÓN #manejo-marca: ARQUITECTURA VISUAL PARA EMPRESAS (4:5)
+        ========================================================== -->
+        <section id="manejo-marca" class="py-24 sm:py-28 bg-obsidian border-b border-hairline">
+            <div class="max-w-7xl mx-auto px-6">
+                <div class="max-w-3xl mb-16 fade-in-up">
+                    <h2 class="text-3xl sm:text-5xl font-semibold text-crisp tracking-tight mb-4 leading-tight">
+                        Arquitectura Visual para Empresas: Sistemas de Contenido, Manejo y Dirección de Marca
+                    </h2>
+                    <p class="text-base sm:text-lg text-silver font-light leading-relaxed">
+                        Estandarización estética, sistemas modulares y dirección visual continua para empresas comerciales y plataformas digitales.
+                    </p>
+                </div>
+
+                <div class="space-y-12">
+
+                    <!-- EMPRESA 1: ROGAFIN SONORA -->
+                    <div class="fade-in-up p-7 sm:p-10 rounded-2xl bg-surface border border-hairline">
+                        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-7 mb-7 border-b border-hairline">
+                            <div>
+                                <h3 class="text-2xl sm:text-3xl font-semibold text-crisp">ROGAFIN Sonora</h3>
+                            </div>
+                            <p class="text-sm text-silver font-light max-w-xl">
+                                Estructuración de línea gráfica corporativa, jerarquía tipográfica y dirección de marca para posicionamiento institucional y confianza comercial.
+                            </p>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-5">
+                            <button type="button" onclick="openLightbox('ROGAFIN Sonora — Sistema Corporativo', 'Retícula institucional y arquitectura tipográfica.', this.querySelector('img').src)" class="group relative aspect-[4/5] w-full rounded-xl overflow-hidden bg-obsidian border border-hairline hover:border-crisp/40 transition-all text-left cursor-pointer">
+                                <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=900&h=1125&q=85" onerror="this.src='https://placehold.co/900x1125/111115/ffffff?text=ROGAFIN+4:5'" alt="ROGAFIN Sonora Sistema Corporativo" class="w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-500">
+                                <div class="absolute inset-0 bg-gradient-to-t from-obsidian/90 via-transparent to-transparent"></div>
+                                <div class="absolute bottom-3.5 left-4 right-4 flex items-center justify-between">
+                                    <span class="text-xs font-medium text-crisp">Sistema Corporativo</span>
+                                    <span class="text-xs text-silver group-hover:text-crisp">↗</span>
+                                </div>
+                            </button>
+
+                            <button type="button" onclick="openLightbox('ROGAFIN Sonora — Campaña Digital', 'Dirección de arte para comunicación informativa y editorial.', this.querySelector('img').src)" class="group relative aspect-[4/5] w-full rounded-xl overflow-hidden bg-obsidian border border-hairline hover:border-crisp/40 transition-all text-left cursor-pointer">
+                                <img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=900&h=1125&q=85" onerror="this.src='https://placehold.co/900x1125/111115/ffffff?text=ROGAFIN+4:5'" alt="ROGAFIN Sonora Campaña Digital" class="w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-500">
+                                <div class="absolute inset-0 bg-gradient-to-t from-obsidian/90 via-transparent to-transparent"></div>
+                                <div class="absolute bottom-3.5 left-4 right-4 flex items-center justify-between">
+                                    <span class="text-xs font-medium text-crisp">Campaña Digital</span>
+                                    <span class="text-xs text-silver group-hover:text-crisp">↗</span>
+                                </div>
+                            </button>
+
+                            <button type="button" onclick="openLightbox('ROGAFIN Sonora — Identidad Aplicada', 'Piezas modulares y lineamientos de marca.', this.querySelector('img').src)" class="group relative aspect-[4/5] w-full rounded-xl overflow-hidden bg-obsidian border border-hairline hover:border-crisp/40 transition-all text-left cursor-pointer">
+                                <img src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=900&h=1125&q=85" onerror="this.src='https://placehold.co/900x1125/111115/ffffff?text=ROGAFIN+4:5'" alt="ROGAFIN Sonora Identidad Aplicada" class="w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-500">
+                                <div class="absolute inset-0 bg-gradient-to-t from-obsidian/90 via-transparent to-transparent"></div>
+                                <div class="absolute bottom-3.5 left-4 right-4 flex items-center justify-between">
+                                    <span class="text-xs font-medium text-crisp">Identidad Aplicada</span>
+                                    <span class="text-xs text-silver group-hover:text-crisp">↗</span>
+                                </div>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- EMPRESA 2: BOSCH CAR SERVICE -->
+                    <div class="fade-in-up p-7 sm:p-10 rounded-2xl bg-surface border border-hairline">
+                        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-7 mb-7 border-b border-hairline">
+                            <div>
+                                <h3 class="text-2xl sm:text-3xl font-semibold text-crisp">BOSCH CAR SERVICE</h3>
+                            </div>
+                            <p class="text-sm text-silver font-light max-w-xl">
+                                Aplicación de estándares internacionales de marca automotriz, arquitectura de campañas preventivas y dirección visual de comunicación técnica.
+                            </p>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-5">
+                            <button type="button" onclick="openLightbox('BOSCH CAR SERVICE — Campaña Técnica', 'Sistema modular de diagnóstico y mantenimiento preventivo.', this.querySelector('img').src)" class="group relative aspect-[4/5] w-full rounded-xl overflow-hidden bg-obsidian border border-hairline hover:border-crisp/40 transition-all text-left cursor-pointer">
+                                <img src="https://images.unsplash.com/photo-1619642751034-765dfdf7c58e?auto=format&fit=crop&w=900&h=1125&q=85" onerror="this.src='https://placehold.co/900x1125/111115/ffffff?text=BOSCH+4:5'" alt="BOSCH CAR SERVICE Campaña Técnica" class="w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-500">
+                                <div class="absolute inset-0 bg-gradient-to-t from-obsidian/90 via-transparent to-transparent"></div>
+                                <div class="absolute bottom-3.5 left-4 right-4 flex items-center justify-between">
+                                    <span class="text-xs font-medium text-crisp">Campaña Técnica</span>
+                                    <span class="text-xs text-silver group-hover:text-crisp">↗</span>
+                                </div>
+                            </button>
+
+                            <button type="button" onclick="openLightbox('BOSCH CAR SERVICE — Sistema Editorial', 'Estructura reticular bajo normativa global Bosch.', this.querySelector('img').src)" class="group relative aspect-[4/5] w-full rounded-xl overflow-hidden bg-obsidian border border-hairline hover:border-crisp/40 transition-all text-left cursor-pointer">
+                                <img src="https://images.unsplash.com/photo-1487754180451-c456f719a1fc?auto=format&fit=crop&w=900&h=1125&q=85" onerror="this.src='https://placehold.co/900x1125/111115/ffffff?text=BOSCH+4:5'" alt="BOSCH CAR SERVICE Sistema Editorial" class="w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-500">
+                                <div class="absolute inset-0 bg-gradient-to-t from-obsidian/90 via-transparent to-transparent"></div>
+                                <div class="absolute bottom-3.5 left-4 right-4 flex items-center justify-between">
+                                    <span class="text-xs font-medium text-crisp">Sistema Editorial</span>
+                                    <span class="text-xs text-silver group-hover:text-crisp">↗</span>
+                                </div>
+                            </button>
+
+                            <button type="button" onclick="openLightbox('BOSCH CAR SERVICE — Dirección de Marca', 'Comunicación estacional y punto de contacto.', this.querySelector('img').src)" class="group relative aspect-[4/5] w-full rounded-xl overflow-hidden bg-obsidian border border-hairline hover:border-crisp/40 transition-all text-left cursor-pointer">
+                                <img src="https://images.unsplash.com/photo-1530046339160-ce3e530c7d2f?auto=format&fit=crop&w=900&h=1125&q=85" onerror="this.src='https://placehold.co/900x1125/111115/ffffff?text=BOSCH+4:5'" alt="BOSCH CAR SERVICE Dirección de Marca" class="w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-500">
+                                <div class="absolute inset-0 bg-gradient-to-t from-obsidian/90 via-transparent to-transparent"></div>
+                                <div class="absolute bottom-3.5 left-4 right-4 flex items-center justify-between">
+                                    <span class="text-xs font-medium text-crisp">Dirección de Marca</span>
+                                    <span class="text-xs text-silver group-hover:text-crisp">↗</span>
+                                </div>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- EMPRESA 3: BUDDY CAR APP -->
+                    <div class="fade-in-up p-7 sm:p-10 rounded-2xl bg-surface border border-hairline">
+                        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-7 mb-7 border-b border-hairline">
+                            <div>
+                                <h3 class="text-2xl sm:text-3xl font-semibold text-crisp">BUDDY CAR APP</h3>
+                            </div>
+                            <p class="text-sm text-silver font-light max-w-xl">
+                                Dirección de arte para producto tecnológico móvil, sistema visual modular y piezas estratégicas enfocadas en claridad funcional y posicionamiento.
+                            </p>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-5">
+                            <button type="button" onclick="openLightbox('BUDDY CAR APP — Ecosistema App', 'Presentación visual de plataforma tecnológica móvil.', this.querySelector('img').src)" class="group relative aspect-[4/5] w-full rounded-xl overflow-hidden bg-obsidian border border-hairline hover:border-crisp/40 transition-all text-left cursor-pointer">
+                                <img src="https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=900&h=1125&q=85" onerror="this.src='https://placehold.co/900x1125/111115/ffffff?text=BUDDY+CAR+4:5'" alt="BUDDY CAR APP Ecosistema" class="w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-500">
+                                <div class="absolute inset-0 bg-gradient-to-t from-obsidian/90 via-transparent to-transparent"></div>
+                                <div class="absolute bottom-3.5 left-4 right-4 flex items-center justify-between">
+                                    <span class="text-xs font-medium text-crisp">Ecosistema App</span>
+                                    <span class="text-xs text-silver group-hover:text-crisp">↗</span>
+                                </div>
+                            </button>
+
+                            <button type="button" onclick="openLightbox('BUDDY CAR APP — Campaña Digital', 'Sistema de comunicación de funcionalidades clave.', this.querySelector('img').src)" class="group relative aspect-[4/5] w-full rounded-xl overflow-hidden bg-obsidian border border-hairline hover:border-crisp/40 transition-all text-left cursor-pointer">
+                                <img src="https://images.unsplash.com/photo-1551650975-87deedd944c3?auto=format&fit=crop&w=900&h=1125&q=85" onerror="this.src='https://placehold.co/900x1125/111115/ffffff?text=BUDDY+CAR+4:5'" alt="BUDDY CAR APP Campaña Digital" class="w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-500">
+                                <div class="absolute inset-0 bg-gradient-to-t from-obsidian/90 via-transparent to-transparent"></div>
+                                <div class="absolute bottom-3.5 left-4 right-4 flex items-center justify-between">
+                                    <span class="text-xs font-medium text-crisp">Campaña Digital</span>
+                                    <span class="text-xs text-silver group-hover:text-crisp">↗</span>
+                                </div>
+                            </button>
+
+                            <button type="button" onclick="openLightbox('BUDDY CAR APP — Identidad Aplicada', 'Dirección de marca para adopción y lanzamiento.', this.querySelector('img').src)" class="group relative aspect-[4/5] w-full rounded-xl overflow-hidden bg-obsidian border border-hairline hover:border-crisp/40 transition-all text-left cursor-pointer">
+                                <img src="https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=900&h=1125&q=85" onerror="this.src='https://placehold.co/900x1125/111115/ffffff?text=BUDDY+CAR+4:5'" alt="BUDDY CAR APP Identidad Aplicada" class="w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-500">
+                                <div class="absolute inset-0 bg-gradient-to-t from-obsidian/90 via-transparent to-transparent"></div>
+                                <div class="absolute bottom-3.5 left-4 right-4 flex items-center justify-between">
+                                    <span class="text-xs font-medium text-crisp">Identidad Aplicada</span>
+                                    <span class="text-xs text-silver group-hover:text-crisp">↗</span>
+                                </div>
+                            </button>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- =========================================================
+         VISTA 2: PÁGINA COMPLETA DEDICADA A CADA PROYECTO (10 CASOS)
+    ========================================================== -->
+    <section id="projectDetailView" class="hidden pt-20 min-h-screen bg-obsidian">
+        
+        <div class="max-w-7xl mx-auto px-6 py-12 sm:py-16">
+            
+            <!-- Encabezado del Caso de Estudio -->
+            <div class="mb-10">
+                <div class="flex flex-wrap items-center gap-3 text-xs font-semibold uppercase tracking-[0.18em] text-silver mb-3">
+                    <span id="pdCategory">Categoría</span>
+                    <span>•</span>
+                    <span id="pdYear">2026</span>
+                </div>
+                <h1 id="pdTitle" class="text-3xl sm:text-5xl md:text-6xl font-bold text-crisp tracking-tight mb-4">
+                    Título del Proyecto
+                </h1>
+                <p id="pdSummary" class="text-base sm:text-xl text-silver font-light leading-relaxed max-w-3xl">
+                    Resumen ejecutivo del proyecto.
+                </p>
+            </div>
+
+            <!-- Ficha Técnica en 3 Columnas -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 py-6 border-t border-b border-hairline mb-10 text-sm">
+                <div>
+                    <span class="text-xs font-semibold uppercase tracking-wider text-ash block mb-1">Cliente</span>
+                    <p id="pdClient" class="text-crisp font-medium">—</p>
+                </div>
+                <div>
+                    <span class="text-xs font-semibold uppercase tracking-wider text-ash block mb-1">Dirección</span>
+                    <p id="pdRole" class="text-crisp font-medium">Jose Aguirre</p>
+                </div>
+                <div>
+                    <span class="text-xs font-semibold uppercase tracking-wider text-ash block mb-1">Disciplinas</span>
+                    <p id="pdDisciplines" class="text-crisp font-medium">—</p>
+                </div>
+            </div>
+
+            <!-- Imagen Principal Panorámica (16:9) -->
+            <div class="rounded-2xl overflow-hidden bg-surface border border-hairline aspect-[16/9] mb-14">
+                <img id="pdHeroImage" src="" alt="Visual Principal del Proyecto" class="w-full h-full object-cover">
+            </div>
+
+            <!-- Desglose Técnico en 2 Columnas + Entregables -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 pb-14 border-b border-hairline">
+                <div class="lg:col-span-8 grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div class="p-7 rounded-2xl bg-surface border border-hairline">
+                        <h2 class="text-xs font-semibold uppercase tracking-[0.18em] text-silver mb-3">
+                            Diagnóstico y Reto
+                        </h2>
+                        <p id="pdChallenge" class="text-sm sm:text-base text-crisp/90 font-light leading-relaxed"></p>
+                    </div>
+                    <div class="p-7 rounded-2xl bg-surface border border-hairline">
+                        <h2 class="text-xs font-semibold uppercase tracking-[0.18em] text-silver mb-3">
+                            Dirección Creativa y Sistema Visual
+                        </h2>
+                        <p id="pdSolution" class="text-sm sm:text-base text-silver font-light leading-relaxed"></p>
+                    </div>
+                </div>
+
+                <!-- Etiquetas de Entregables -->
+                <div class="lg:col-span-4 p-7 rounded-2xl bg-surface border border-hairline self-start">
+                    <h3 class="text-xs font-semibold uppercase tracking-[0.18em] text-crisp mb-4">
+                        Entregables Clave
+                    </h3>
+                    <div id="pdDeliverables" class="flex flex-wrap gap-2">
+                        <!-- Se llena dinámicamente -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Galería Vertical 4:5 y Editorial del Proyecto -->
+            <div class="py-14 border-b border-hairline">
+                <div class="flex items-center justify-between mb-6">
+                    <h2 class="text-xs font-semibold uppercase tracking-[0.18em] text-silver">
+                        Galería de Piezas y Aplicaciones
+                    </h2>
+                </div>
+                <div id="pdGallery" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                    <!-- Se llena dinámicamente -->
+                </div>
+            </div>
+
+            <!-- BARRA INFERIOR DE NAVEGACIÓN SECUENCIAL ENTRE PROYECTOS -->
+            <div class="pt-12 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4">
+                <button id="pdPrevBtn" type="button" class="group flex flex-col items-start px-7 py-4 rounded-2xl bg-surface hover:bg-elevated border border-hairline hover:border-crisp/40 text-left transition-all duration-300 cursor-pointer">
+                    <span class="text-xs font-medium text-silver group-hover:text-crisp transition-colors mb-1">← Proyecto Anterior</span>
+                    <span id="pdPrevTitle" class="text-sm sm:text-base font-semibold text-crisp">—</span>
+                </button>
+
+                <button id="pdNextBtn" type="button" class="group flex flex-col items-end px-7 py-4 rounded-2xl bg-crisp hover:bg-accent text-obsidian text-right transition-all duration-300 cursor-pointer">
+                    <span class="text-xs font-medium text-obsidian/70 mb-1">Siguiente Proyecto →</span>
+                    <span id="pdNextTitle" class="text-sm sm:text-base font-semibold text-obsidian">—</span>
+                </button>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- =========================================================
+         SECCIÓN #contacto Y PIE DE PÁGINA (PRESENTE EN INICIO Y EN DETALLE)
+    ========================================================== -->
+    <footer id="contacto" class="py-24 sm:py-28 px-6 bg-obsidian border-t border-hairline">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+                
+                <!-- Columna Izquierda: Contacto Directo y 3 Botones Limpios -->
+                <div class="lg:col-span-5 fade-in-up">
+                    <span class="text-xs font-semibold text-silver tracking-[0.18em] uppercase block mb-4">
+                        Contacto Directo · Hermosillo, Sonora, México
+                    </span>
+                    <h2 class="text-3xl sm:text-5xl font-semibold text-crisp leading-tight tracking-tight mb-6">
+                        ¿Tienes un proyecto en mente? Contáctame
+                    </h2>
+                    <p class="text-base text-silver font-light leading-relaxed mb-10">
+                        Disponible para proyectos de dirección creativa, identidad de marca, lettering y desarrollo de sistemas visuales estratégicos.
+                    </p>
+
+                    <!-- 3 Botones limpios y directos -->
+                    <div class="flex flex-col gap-3.5">
+                        <a href="mailto:the.aguirre.wrk@gmail.com?subject=Proyecto%20de%20Dise%C3%B1o%20-%20Contacto%20desde%20Portafolio" class="inline-flex items-center justify-between px-6 py-4 rounded-full bg-crisp hover:bg-accent text-obsidian font-semibold text-sm tracking-wide transition-all duration-300 shadow-lg shadow-black/40">
+                            <span>Envíame un Correo</span>
+                            <span>↗</span>
+                        </a>
+
+                        <a href="https://instagram.com/aguirre.wrk" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-between px-6 py-4 rounded-full bg-surface hover:bg-elevated border border-hairline hover:border-crisp/35 text-crisp font-medium text-sm transition-all duration-300">
+                            <span>Instagram Oficial</span>
+                            <span class="text-silver">↗</span>
+                        </a>
+
+                        <button type="button" onclick="copyEmailAddress(this)" class="inline-flex items-center justify-between px-6 py-3.5 rounded-full bg-obsidian hover:bg-surface border border-hairline hover:border-crisp/35 text-silver hover:text-crisp text-xs font-medium transition-all duration-300 cursor-pointer">
+                            <span class="copy-label">Copiar Dirección de Correo</span>
+                            <svg class="w-4 h-4 text-silver shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+                                <rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect>
+                                <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Columna Derecha: Formulario Netlify Forms con los 6 campos exactos -->
+                <div class="lg:col-span-7 fade-in-up bg-surface p-7 sm:p-10 rounded-2xl border border-hairline">
+                    <h3 class="text-xl sm:text-2xl font-semibold text-crisp mb-2">
+                        Iniciar Proyecto
+                    </h3>
+                    <p class="text-sm text-silver font-light mb-7">
+                        Completa los siguientes datos para analizar el alcance de tu marca y responderte a la brevedad.
+                    </p>
+
+                    <form name="contacto-portafolio" method="POST" data-netlify="true" netlify-honeypot="bot-field" onsubmit="handleNetlifyForm(event, this)" class="space-y-4">
+                        <input type="hidden" name="form-name" value="contacto-portafolio">
+                        <input type="hidden" id="activeProjectContext" name="proyecto-referencia" value="Portada Principal">
+                        <p class="hidden">
+                            <label>No llenar: <input name="bot-field"></label>
+                        </p>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-medium text-silver mb-1.5">Nombre</label>
+                                <input type="text" name="nombre" required placeholder="Tu nombre completo" class="w-full px-4 py-3 rounded-xl bg-[#111115] border border-[#222228] text-crisp text-sm placeholder-ash focus:outline-none focus:border-crisp transition-colors">
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-medium text-silver mb-1.5">Ciudad, Estado, País</label>
+                                <input type="text" name="ubicacion" required placeholder="Ej. Hermosillo, Sonora, México" class="w-full px-4 py-3 rounded-xl bg-[#111115] border border-[#222228] text-crisp text-sm placeholder-ash focus:outline-none focus:border-crisp transition-colors">
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-medium text-silver mb-1.5">Marca o Negocio</label>
+                                <input type="text" name="marca" required placeholder="Nombre de tu marca o empresa" class="w-full px-4 py-3 rounded-xl bg-[#111115] border border-[#222228] text-crisp text-sm placeholder-ash focus:outline-none focus:border-crisp transition-colors">
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-medium text-silver mb-1.5">Teléfono</label>
+                                <input type="tel" name="telefono" required placeholder="+52 (662) 000 0000" class="w-full px-4 py-3 rounded-xl bg-[#111115] border border-[#222228] text-crisp text-sm placeholder-ash focus:outline-none focus:border-crisp transition-colors">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-medium text-silver mb-1.5">Correo Electrónico</label>
+                            <input type="email" name="correo" required placeholder="tu.correo@empresa.com" class="w-full px-4 py-3 rounded-xl bg-[#111115] border border-[#222228] text-crisp text-sm placeholder-ash focus:outline-none focus:border-crisp transition-colors">
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-medium text-silver mb-1.5">Asunto</label>
+                            <textarea name="asunto" rows="3" required placeholder="Describe brevemente tu proyecto, objetivos y tiempos estimados..." class="w-full px-4 py-3 rounded-xl bg-[#111115] border border-[#222228] text-crisp text-sm placeholder-ash focus:outline-none focus:border-crisp transition-colors resize-none"></textarea>
+                        </div>
+
+                        <div class="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                            <button type="submit" class="px-8 py-4 rounded-full bg-crisp hover:bg-accent text-obsidian font-semibold text-sm tracking-wide transition-all duration-300 cursor-pointer">
+                                Enviar Mensaje
+                            </button>
+                            <span class="form-feedback hidden text-xs font-medium text-crisp">
+                                ✓ Mensaje recibido. Me pondré en contacto contigo pronto.
+                            </span>
+                        </div>
+                    </form>
+                </div>
+
+            </div>
+
+            <!-- Barra Inferior de Pie de Página -->
+            <div class="mt-20 pt-8 border-t border-hairline flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs sm:text-sm">
+                <div class="flex flex-wrap items-center gap-6">
+                    <a href="https://instagram.com/aguirre.wrk" target="_blank" rel="noopener noreferrer" class="font-medium text-crisp hover:text-silver transition-colors flex items-center gap-1">
+                        <span>Instagram: @aguirre.wrk</span>
+                        <span class="text-silver">↗</span>
+                    </a>
+                    <a href="https://www.linkedin.com/in/aguirrejoseroberto" target="_blank" rel="noopener noreferrer" class="font-medium text-crisp hover:text-silver transition-colors flex items-center gap-1">
+                        <span>LinkedIn: /in/aguirrejoseroberto</span>
+                        <span class="text-silver">↗</span>
+                    </a>
+                    <span class="text-ash">Hermosillo, Sonora, México</span>
+                </div>
+                <p class="text-xs text-ash">
+                    © 2026 Jose Aguirre. Todos los derechos reservados.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- =========================================================
+         LIGHTBOX / VISOR MODAL DE PANTALLA COMPLETA
+    ========================================================== -->
+    <div id="lightboxModal" onclick="closeLightbox(event)" class="fixed inset-0 z-50 hidden bg-obsidian/95 backdrop-blur-md flex items-center justify-center p-4 sm:p-8">
+        <div class="relative max-w-xl w-full bg-surface border border-hairline rounded-2xl overflow-hidden shadow-2xl" onclick="event.stopPropagation()">
+            <div class="flex items-center justify-between px-6 py-4 border-b border-hairline">
+                <div>
+                    <h4 id="lbTitle" class="text-sm sm:text-base font-semibold text-crisp">Título de la Pieza</h4>
+                    <p id="lbDesc" class="text-xs text-silver mt-0.5">Descripción</p>
+                </div>
+                <button type="button" onclick="closeLightbox()" class="px-4 py-1.5 rounded-full bg-obsidian hover:bg-elevated border border-hairline text-xs font-medium text-crisp cursor-pointer">
+                    Cerrar ✕
+                </button>
+            </div>
+            <div class="bg-obsidian flex items-center justify-center aspect-[4/5] max-h-[78vh] mx-auto overflow-hidden">
+                <img id="lbImage" src="" alt="Vista ampliada" class="w-full h-full object-cover">
+            </div>
+        </div>
+    </div>
+
+    <!-- =========================================================
+         JAVASCRIPT: 12 PROYECTOS, SPA NAVIGATION, LIGHTBOX Y FORMULARIO
+    ========================================================== -->
+    <script>
+        /* -----------------------------------------------------------
+           1. CATÁLOGO DE LOS 12 PROYECTOS PRINCIPALES (4x3 SIMÉTRICO 4:5)
+        ------------------------------------------------------------ */
+        const projectsData = [
+            {
+                id: 'naranjeros',
+                title: 'Naranjeros de Hermosillo',
+                logoHtml: `<div class="text-center select-none"><span class="block font-extrabold italic tracking-tighter text-2xl sm:text-3xl md:text-4xl text-crisp drop-shadow-md">NARANJEROS</span><span class="block text-[9px] sm:text-[10px] tracking-[0.35em] uppercase text-crisp/90 font-semibold mt-0.5">HERMOSILLO</span></div>`,
+                hoverOneLiner: 'Actualizar un legado deportivo histórico en una indumentaria oficial.',
+                category: 'Identidad Deportiva',
+                year: '2026',
+                client: 'Club Naranjeros de Hermosillo — LAMP',
+                role: 'Jose Aguirre — Dirección de Arte & Diseño de Indumentaria',
+                disciplines: 'Dirección Creativa, Indumentaria Oficial, Tipografía Deportiva',
+                summary: 'Diseño oficial del jersey conmemorativo «El Desierto hecho Oro» para la temporada 2026-27 de la Liga Mexicana del Pacífico Banamex.',
+                cardImage: 'https://images.unsplash.com/photo-1508344928928-7165b67de128?auto=format&fit=crop&w=900&h=1125&q=85',
+                heroImage: 'https://images.unsplash.com/photo-1508344928928-7165b67de128?auto=format&fit=crop&w=1600&h=900&q=85',
+                challenge: 'Crear una indumentaria oficial para la Liga Mexicana del Pacífico Banamex capaz de rendir homenaje al legado histórico del club —incluyendo la memoria del campeonato de 1976 bajo el concepto «El Desierto hecho Oro»— y proyectar una estética contemporánea con lectura impecable en estadio y televisión.',
+                solution: 'Se articuló un sistema gráfico deportivo sustentado en proporciones tipográficas sólidas, alto contraste cromático y detalles conmemorativos integrados en la confección textil. Propuesta ganadora y seleccionada oficialmente para la temporada 2026-27.',
+                deliverables: ['Concepto Rector', 'Jersey Oficial 2026-27', 'Tipografía y Numeración', 'Parches Conmemorativos', 'Especificaciones Textiles'],
+                gallery: [
+                    { img: 'https://images.unsplash.com/photo-1508344928928-7165b67de128?auto=format&fit=crop&w=900&h=1125&q=85', caption: 'Aplicación principal sobre indumentaria oficial LAMP.' },
+                    { img: 'https://images.unsplash.com/photo-1562077772-3bd90403f7f0?auto=format&fit=crop&w=900&h=1125&q=85', caption: 'Detalle de tipografía deportiva y acabados textiles.' },
+                    { img: 'https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=900&h=1125&q=85', caption: 'Dirección fotográfica editorial de lanzamiento.' }
+                ]
+            },
+            {
+                id: 'tesece',
+                title: 'TESECÉ',
+                logoHtml: `<div class="text-center select-none"><span class="block font-bold tracking-[0.22em] text-2xl sm:text-3xl md:text-4xl text-crisp drop-shadow-md">TESECÉ</span><span class="block text-[9px] tracking-[0.3em] uppercase text-crisp/85 font-medium mt-1">SISTEMA DE MARCA</span></div>`,
+                hoverOneLiner: 'Construir una identidad y sistema de empaques desde cero.',
+                category: 'Identidad & Empaques',
+                year: '2026',
+                client: 'TESECÉ',
+                role: 'Jose Aguirre — Identidad de Marca & Packaging',
+                disciplines: 'Branding, Arquitectura de Empaque, Sistemas Visuales',
+                summary: 'Identidad visual integral y sistema de empaques con arquitectura tipográfica limpia y alto impacto comercial.',
+                cardImage: 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=900&h=1125&q=85',
+                heroImage: 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1600&h=900&q=85',
+                challenge: 'Construir una identidad de marca sólida y memorable desde cero que permitiera distinguir el producto en punto de venta frente a competidores genéricos, manteniendo claridad jerárquica en cada formato de empaque.',
+                solution: 'Se diseñó un sistema visual modular basado en retículas estrictas, logotipo de trazo geométrico contundente y una arquitectura de empaque escalable para múltiples presentaciones.',
+                deliverables: ['Logotipo Principal', 'Sistema de Empaques', 'Paleta Cromática', 'Manual de Identidad', 'Artes Finales de Impresión'],
+                gallery: [
+                    { img: 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=900&h=1125&q=85', caption: 'Síntesis formal y exploración cromática de marca.' },
+                    { img: 'https://images.unsplash.com/photo-1634942537034-2531766767d1?auto=format&fit=crop&w=900&h=1125&q=85', caption: 'Retícula estructural y aplicaciones de empaque.' },
+                    { img: 'https://images.unsplash.com/photo-1589829085413-56de8ae18c73?auto=format&fit=crop&w=900&h=1125&q=85', caption: 'Papelería corporativa y acabados impresos.' }
+                ]
+            },
+            {
+                id: 'bosch',
+                title: 'Bosch Car Service',
+                logoHtml: `<div class="flex flex-col items-center select-none"><div class="w-10 h-10 sm:w-12 sm:h-12 rounded-full border-2 border-crisp flex items-center justify-center mb-1.5 drop-shadow-md"><div class="w-5 h-5 sm:w-6 sm:h-6 rounded-full border-2 border-crisp"></div></div><span class="font-bold tracking-[0.2em] text-lg sm:text-xl text-crisp drop-shadow-md">BOSCH</span><span class="text-[9px] tracking-[0.28em] uppercase text-crisp/85 mt-0.5">CAR SERVICE</span></div>`,
+                hoverOneLiner: 'Estandarizar la comunicación técnica bajo norma internacional.',
+                category: 'Sistema Visual',
+                year: '2026',
+                client: 'Bosch Car Service',
+                role: 'Jose Aguirre — Dirección Visual & Sistemas de Marca',
+                disciplines: 'Dirección de Marca, Arquitectura Visual, Campañas',
+                summary: 'Estandarización estética y sistema visual modular para comunicación automotriz técnica y comercial.',
+                cardImage: 'https://images.unsplash.com/photo-1619642751034-765dfdf7c58e?auto=format&fit=crop&w=900&h=1125&q=85',
+                heroImage: 'https://images.unsplash.com/photo-1619642751034-765dfdf7c58e?auto=format&fit=crop&w=1600&h=900&q=85',
+                challenge: 'Alinear la comunicación local de servicio automotriz especializado con los exigentes estándares internacionales de identidad de Bosch, traduciendo información técnica en piezas visuales claras y confiables.',
+                solution: 'Se desarrolló una arquitectura gráfica limpia que respeta el manual global de la marca mientras optimiza la jerarquía de lectura, la dirección fotográfica y la consistencia en campañas.',
+                deliverables: ['Arquitectura Visual Modular', 'Campañas Preventivas', 'Dirección de Arte Automotriz', 'Lineamientos Gráficos'],
+                gallery: [
+                    { img: 'https://images.unsplash.com/photo-1619642751034-765dfdf7c58e?auto=format&fit=crop&w=900&h=1125&q=85', caption: 'Sistema visual para diagnóstico automotriz.' },
+                    { img: 'https://images.unsplash.com/photo-1487754180451-c456f719a1fc?auto=format&fit=crop&w=900&h=1125&q=85', caption: 'Composición editorial bajo estándar internacional.' },
+                    { img: 'https://images.unsplash.com/photo-1530046339160-ce3e530c7d2f?auto=format&fit=crop&w=900&h=1125&q=85', caption: 'Piezas promocionales y señalización de servicio.' }
+                ]
+            },
+            {
+                id: 'buddycar',
+                title: 'Buddy Car App',
+                logoHtml: `<div class="text-center select-none"><span class="block font-extrabold tracking-tight text-2xl sm:text-3xl text-crisp drop-shadow-md">buddy<span class="font-light">car</span></span><span class="block text-[9px] tracking-[0.32em] uppercase text-crisp/85 font-semibold mt-0.5">APP MOVILIDAD</span></div>`,
+                hoverOneLiner: 'Posicionar una plataforma móvil con claridad funcional.',
+                category: 'Arquitectura Visual',
+                year: '2026',
+                client: 'Buddy Car App',
+                role: 'Jose Aguirre — Dirección Creativa & Sistema de Marca',
+                disciplines: 'Dirección de Arte, Identidad Digital, Lanzamiento',
+                summary: 'Arquitectura visual, dirección de arte y sistema de comunicación estratégica para plataforma tecnológica móvil.',
+                cardImage: 'https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=900&h=1125&q=85',
+                heroImage: 'https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=1600&h=900&q=85',
+                challenge: 'Posicionar una aplicación móvil emergente mediante un lenguaje visual contemporáneo, confiable y fácil de comprender, proyectando solidez tecnológica desde su etapa de lanzamiento.',
+                solution: 'Se construyó un sistema gráfico modular centrado en la claridad funcional, contraste tipográfico limpio y piezas visuales diseñadas para guiar la adopción de nuevos usuarios.',
+                deliverables: ['Sistema Visual de Lanzamiento', 'Dirección de Arte Digital', 'Gráfica de Producto', 'Guía de Estilo'],
+                gallery: [
+                    { img: 'https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=900&h=1125&q=85', caption: 'Presentación visual del ecosistema móvil.' },
+                    { img: 'https://images.unsplash.com/photo-1551650975-87deedd944c3?auto=format&fit=crop&w=900&h=1125&q=85', caption: 'Sistema de comunicación de funcionalidades.' },
+                    { img: 'https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=900&h=1125&q=85', caption: 'Identidad aplicada a movilidad urbana.' }
+                ]
+            },
+            {
+                id: 'estudiomargarita',
+                title: 'Estudio Margarita',
+                logoHtml: `<div class="text-center select-none"><span class="block text-[9px] tracking-[0.32em] uppercase text-crisp/85 mb-0.5">ESTUDIO</span><span class="block font-serif italic font-semibold tracking-wide text-2xl sm:text-3xl text-crisp drop-shadow-md">Margarita</span></div>`,
+                hoverOneLiner: 'Unificar la identidad escénica de una gira cultural.',
+                category: 'Identidad Cultural',
+                year: '2026',
+                client: 'Producción Escénica & Cultural',
+                role: 'Jose Aguirre — Dirección de Arte & Cartelería',
+                disciplines: 'Identidad Escénica, Carteles Oficiales de Gira, Editorial',
+                summary: 'Identidad gráfica escénica y serie oficial de carteles de gira cultural por Sonora y Baja California.',
+                cardImage: 'https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=900&h=1125&q=85',
+                heroImage: 'https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=1600&h=900&q=85',
+                challenge: 'Unificar la identidad visual de una producción teatral independiente con gira en múltiples sedes (Cd. Obregón, Todos Santos, Tijuana y Hermosillo), superando la dispersión gráfica previa y elevando su presencia cultural.',
+                solution: 'Se estableció una guía gráfica escénica con dirección fotográfica dramática, tipografía editorial de alto contraste y una serie coherente de 4 carteles oficiales de gira.',
+                deliverables: ['Guía Gráfica Escénica', '4 Carteles Oficiales de Gira', 'Dirección Fotográfica', 'Sistema Editorial'],
+                gallery: [
+                    { img: 'https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=900&h=1125&q=85', caption: 'Cartel oficial de gira y atmósfera escénica.' },
+                    { img: 'https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?auto=format&fit=crop&w=900&h=1125&q=85', caption: 'Retrato editorial y composición tipográfica.' },
+                    { img: 'https://images.unsplash.com/photo-1554048612-b6a482bc67e5?auto=format&fit=crop&w=900&h=1125&q=85', caption: 'Documentación visual en estudio.' }
+                ]
+            },
+            {
+                id: 'arrestudio',
+                title: 'Arre Studio',
+                logoHtml: `<div class="text-center select-none"><span class="block font-black tracking-[0.26em] text-xl sm:text-2xl md:text-3xl text-crisp drop-shadow-md">ARRE</span><span class="block text-[9px] tracking-[0.42em] uppercase text-crisp/85 font-semibold mt-0.5">STUDIO</span></div>`,
+                hoverOneLiner: 'Consolidar una firma creativa con rigor monocromático.',
+                category: 'Dirección Creativa',
+                year: '2026',
+                client: 'ARRE STUDIO — Hermosillo, Sonora',
+                role: 'Jose Aguirre — Fundador & Director Creativo',
+                disciplines: 'Identidad Corporativa, Sistemas Visuales, Dirección Creativa',
+                summary: 'Sistema integral de identidad, papelería ejecutiva y arquitectura de marca para estudio creativo en el norte de México.',
+                cardImage: 'https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=900&h=1125&q=85',
+                heroImage: 'https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=1600&h=900&q=85',
+                challenge: 'Consolidar una firma creativa propia capaz de competir en proyectos corporativos, deportivos y culturales de alto nivel, proyectando formalidad administrativa y rigor estético monocromático.',
+                solution: 'Se construyó una identidad austera en blanco, negro y escala de grises sostenida en retículas suizas, tipografía geométrica limpia y documentos ejecutivos estandarizados.',
+                deliverables: ['Identidad Corporativa', 'Sistema Editorial', 'Manual de Procesos Visuales', 'Papelería Ejecutiva'],
+                gallery: [
+                    { img: 'https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=900&h=1125&q=85', caption: 'Sistema editorial y retículas monocromáticas.' },
+                    { img: 'https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?auto=format&fit=crop&w=900&h=1125&q=85', caption: 'Manual normativo y arquitectura documental.' },
+                    { img: 'https://images.unsplash.com/photo-1515378791036-0648a3ef77b2?auto=format&fit=crop&w=900&h=1125&q=85', caption: 'Identidad aplicada a herramientas de estudio.' }
+                ]
+            },
+            {
+                id: 'sonorastreetwear',
+                title: 'Sonora Streetwear Lab',
+                logoHtml: `<div class="text-center select-none"><span class="block font-black italic tracking-tight text-2xl sm:text-3xl text-crisp drop-shadow-md">SONORA</span><span class="block text-[9px] tracking-[0.34em] uppercase text-crisp/85 font-semibold mt-0.5">STREETWEAR LAB</span></div>`,
+                hoverOneLiner: 'Forjar una firma de lettering custom para indumentaria.',
+                category: 'Branding & Lettering',
+                year: '2025',
+                client: 'Sonora Streetwear Lab',
+                role: 'Jose Aguirre — Lettering & Dirección de Arte',
+                disciplines: 'Lettering Personalizado, Identidad Textil, Branding',
+                summary: 'Construcción tipográfica a medida e identidad visual para cápsula de indumentaria urbana de edición limitada.',
+                cardImage: 'https://images.unsplash.com/photo-1571330735066-03aaa9429d89?auto=format&fit=crop&w=900&h=1125&q=85',
+                heroImage: 'https://images.unsplash.com/photo-1571330735066-03aaa9429d89?auto=format&fit=crop&w=1600&h=900&q=85',
+                challenge: 'Dotar a una colección de ropa urbana independiente de una firma tipográfica original y contundente que funcionara tanto en bordado de alta densidad como en serigrafía de gran formato.',
+                solution: 'Mediante bocetaje caligráfico manual y vectorización maestra con control estricto de curvas de Bézier, se creó un logotipo custom acompañado de etiquetas tejidas y empaque de colección.',
+                deliverables: ['Lettering Personalizado', 'Gráfica Textil', 'Etiquetas y Empaque', 'Lookbook Monocromático'],
+                gallery: [
+                    { img: 'https://images.unsplash.com/photo-1571330735066-03aaa9429d89?auto=format&fit=crop&w=900&h=1125&q=85', caption: 'Construcción tipográfica y estética urbana.' },
+                    { img: 'https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?auto=format&fit=crop&w=900&h=1125&q=85', caption: 'Aplicación en prendas de colección.' },
+                    { img: 'https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=900&h=1125&q=85', caption: 'Proceso de trazo manual y refinamiento vectorial.' }
+                ]
+            },
+            {
+                id: 'nocturnaclub',
+                title: 'Nocturna Club',
+                logoHtml: `<div class="text-center select-none"><span class="block font-light tracking-[0.34em] text-xl sm:text-2xl text-crisp drop-shadow-md">NOCTURNA</span><span class="block text-[9px] tracking-[0.45em] uppercase text-crisp/80 font-medium mt-1">CLUB</span></div>`,
+                hoverOneLiner: 'Elevar la estética nocturna con dirección editorial sobria.',
+                category: 'Dirección de Arte',
+                year: '2025',
+                client: 'Nocturna Club',
+                role: 'Jose Aguirre — Dirección de Arte & Identidad Nocturna',
+                disciplines: 'Dirección de Arte, Cartelería, Identidad Visual',
+                summary: 'Identidad visual de alto contraste, cartelería editorial y dirección estética para experiencia nocturna.',
+                cardImage: 'https://images.unsplash.com/photo-1459749411175-04bf5292ceea?auto=format&fit=crop&w=900&h=1125&q=85',
+                heroImage: 'https://images.unsplash.com/photo-1459749411175-04bf5292ceea?auto=format&fit=crop&w=1600&h=900&q=85',
+                challenge: 'Diferenciar un concepto nocturno de la saturación visual habitual del sector mediante una propuesta sobria, arquitectónica y con carácter editorial propio.',
+                solution: 'Se estableció un sistema visual monocromático de alto impacto sustentado en tipografía condensada, iluminación dramática y piezas impresas de colección.',
+                deliverables: ['Identidad Visual', 'Serie de Carteles', 'Dirección de Arte en Sitio', 'Sistema de Invitaciones'],
+                gallery: [
+                    { img: 'https://images.unsplash.com/photo-1459749411175-04bf5292ceea?auto=format&fit=crop&w=900&h=1125&q=85', caption: 'Atmósfera visual y puesta en escena.' },
+                    { img: 'https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=900&h=1125&q=85', caption: 'Gráfica de gran formato y señalización.' },
+                    { img: 'https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=900&h=1125&q=85', caption: 'Cartelería promocional de alto contraste.' }
+                ]
+            },
+            {
+                id: 'cafedesierto',
+                title: 'Café del Desierto',
+                logoHtml: `<div class="text-center select-none"><span class="block font-semibold tracking-[0.2em] text-xl sm:text-2xl text-crisp drop-shadow-md">DEL DESIERTO</span><span class="block text-[9px] tracking-[0.36em] uppercase text-crisp/85 font-medium mt-1">TOSTADURÍA</span></div>`,
+                hoverOneLiner: 'Ordenar cosechas de especialidad con empaque modular.',
+                category: 'Packaging Editorial',
+                year: '2025',
+                client: 'Tostaduría Café del Desierto',
+                role: 'Jose Aguirre — Branding & Diseño de Empaque',
+                disciplines: 'Identidad de Marca, Packaging, Tipografía',
+                summary: 'Identidad de marca y sistema de etiquetado editorial para tostaduría de café de especialidad en Sonora.',
+                cardImage: 'https://images.unsplash.com/photo-1610375461246-83df859d849d?auto=format&fit=crop&w=900&h=1125&q=85',
+                heroImage: 'https://images.unsplash.com/photo-1610375461246-83df859d849d?auto=format&fit=crop&w=1600&h=900&q=85',
+                challenge: 'Comunicar el origen, notas de cata y proceso artesanal de distintos lotes de café mediante un sistema de empaque limpio, táctil y fácil de actualizar por cosecha.',
+                solution: 'Se diseñó un emblema minimalista inspirado en el paisaje desértico y un sistema de etiquetas tipográficas modulares que ordenan cada variedad con precisión editorial.',
+                deliverables: ['Emblema y Logotipo', 'Sistema de Etiquetas por Lote', 'Empaque Principal', 'Manual de Aplicación'],
+                gallery: [
+                    { img: 'https://images.unsplash.com/photo-1610375461246-83df859d849d?auto=format&fit=crop&w=900&h=1125&q=85', caption: 'Detalle de emblema y acabados gráficos.' },
+                    { img: 'https://images.unsplash.com/photo-1589829085413-56de8ae18c73?auto=format&fit=crop&w=900&h=1125&q=85', caption: 'Sistema editorial de fichas de cata.' },
+                    { img: 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=900&h=1125&q=85', caption: 'Exploración de texturas y contraste.' }
+                ]
+            },
+            {
+                id: 'festivalhorizonte',
+                title: 'Festival Horizonte',
+                logoHtml: `<div class="text-center select-none"><span class="block font-bold tracking-[0.18em] text-xl sm:text-2xl text-crisp drop-shadow-md">HORIZONTE</span><span class="block text-[9px] tracking-[0.38em] uppercase text-crisp/85 font-medium mt-1">FESTIVAL</span></div>`,
+                hoverOneLiner: 'Escalar un sistema visual de bolsillo a gran formato.',
+                category: 'Lettering & Sistema',
+                year: '2026',
+                client: 'Festival Horizonte',
+                role: 'Jose Aguirre — Lettering & Sistemas Visuales',
+                disciplines: 'Lettering Custom, Señalética, Sistema Gráfico',
+                summary: 'Logotipo custom, cartel oficial y sistema de señalética arquitectónica para encuentro cultural y musical.',
+                cardImage: 'https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=900&h=1125&q=85',
+                heroImage: 'https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=1600&h=900&q=85',
+                challenge: 'Crear una identidad versátil capaz de escalar desde acreditaciones de bolsillo hasta escenarios monumentales y señalética exterior con máxima legibilidad.',
+                solution: 'Se desarrolló una pieza de lettering expresivo como eje central, respaldada por un sistema geométrico modular de iconos, señalética y mercancía conmemorativa.',
+                deliverables: ['Lettering Oficial', 'Cartel Principal', 'Señalética de Recinto', 'Acreditaciones y Merch'],
+                gallery: [
+                    { img: 'https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=900&h=1125&q=85', caption: 'Construcción tipográfica y trazo maestro.' },
+                    { img: 'https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=900&h=1125&q=85', caption: 'Sistema de señalética y arquitectura del evento.' },
+                    { img: 'https://images.unsplash.com/photo-1459749411175-04bf5292ceea?auto=format&fit=crop&w=900&h=1125&q=85', caption: 'Aplicación visual en escenario principal.' }
+                ]
+            },
+            {
+                id: 'rogafinsonora',
+                title: 'ROGAFIN Sonora',
+                logoHtml: `<div class="text-center select-none"><span class="block font-extrabold tracking-[0.22em] text-xl sm:text-2xl text-crisp drop-shadow-md">ROGAFIN</span><span class="block text-[9px] tracking-[0.38em] uppercase text-crisp/85 font-semibold mt-1">SONORA</span></div>`,
+                hoverOneLiner: 'Estructurar una arquitectura visual corporativa sólida.',
+                category: 'Identidad Corporativa',
+                year: '2026',
+                client: 'ROGAFIN Sonora',
+                role: 'Jose Aguirre — Dirección de Marca & Sistema Visual',
+                disciplines: 'Identidad Corporativa, Arquitectura Visual, Editorial',
+                summary: 'Arquitectura visual corporativa, sistema tipográfico y estandarización de comunicación institucional.',
+                cardImage: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=900&h=1125&q=85',
+                heroImage: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1600&h=900&q=85',
+                challenge: 'Dotar a una firma financiera y comercial de una presencia visual sobria, ordenada y autoritaria que proyecte solidez ante clientes empresariales e institucionales.',
+                solution: 'Se estableció una retícula editorial limpia con contraste monocromático, jerarquía tipográfica rigurosa y un sistema modular aplicable tanto a presentaciones ejecutivas como a comunicación digital.',
+                deliverables: ['Arquitectura Visual Corporativa', 'Manual de Estilo', 'Papelería Ejecutiva', 'Sistema Modular'],
+                gallery: [
+                    { img: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=900&h=1125&q=85', caption: 'Dirección visual arquitectónica y corporativa.' },
+                    { img: 'https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=900&h=1125&q=85', caption: 'Sistema documental y jerarquía tipográfica.' },
+                    { img: 'https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=900&h=1125&q=85', caption: 'Identidad aplicada a comunicación comercial.' }
+                ]
+            },
+            {
+                id: 'monolitostudio',
+                title: 'Monolito Arquitectura',
+                logoHtml: `<div class="flex flex-col items-center select-none"><div class="w-7 h-9 sm:w-8 sm:h-10 border-2 border-crisp mb-1.5 drop-shadow-md"></div><span class="font-semibold tracking-[0.26em] text-lg sm:text-xl text-crisp drop-shadow-md">MONOLITO</span></div>`,
+                hoverOneLiner: 'Traducir el rigor espacial en un sistema editorial.',
+                category: 'Sistemas Visuales',
+                year: '2026',
+                client: 'Taller Monolito Arquitectura',
+                role: 'Jose Aguirre — Identidad de Marca & Editorial',
+                disciplines: 'Branding, Monograma Geométrico, Diseño Editorial',
+                summary: 'Identidad minimalista, monograma geométrico y catálogo editorial para despacho de arquitectura contemporánea.',
+                cardImage: 'https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=900&h=1125&q=85',
+                heroImage: 'https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=1600&h=900&q=85',
+                challenge: 'Traducir el rigor estructural, el uso del concreto aparente y la sobriedad espacial de un taller arquitectónico en un sistema gráfico atemporal donde la obra construida sea la protagonista.',
+                solution: 'Se diseñó un monograma de proporciones aureas acompañado de un sistema editorial de portafolios impresos, planos de presentación y señalética de obra en escala de grises.',
+                deliverables: ['Monograma Geométrico', 'Catálogo de Obra Impreso', 'Señalética Arquitectónica', 'Manual Normativo'],
+                gallery: [
+                    { img: 'https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=900&h=1125&q=85', caption: 'Síntesis espacial y lenguaje monocromático.' },
+                    { img: 'https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=900&h=1125&q=85', caption: 'Maquetación editorial de memoria descriptiva.' },
+                    { img: 'https://images.unsplash.com/photo-1634942537034-2531766767d1?auto=format&fit=crop&w=900&h=1125&q=85', caption: 'Retícula constructiva y aplicaciones impresas.' }
+                ]
+            }
+        ];
+
+        /* -----------------------------------------------------------
+           2. RENDERIZADO DE LA CUADRÍCULA FULL-BLEED 4:5 (12 PROYECTOS)
+        ------------------------------------------------------------ */
+        function renderPortfolioGrid() {
+            const grid = document.getElementById('portfolioGrid');
+            if (!grid) return;
+
+            grid.innerHTML = projectsData.map((project, index) => `
+                <article onclick="openProject(${index})" class="project-card group aspect-[4/5] w-full cursor-pointer flex items-center justify-center p-6 sm:p-8" aria-label="${project.title} — ${project.hoverOneLiner}">
+                    <!-- Fotografía de portada en proporción vertical 4:5 -->
+                    <img 
+                        src="${project.cardImage}" 
+                        onerror="this.src='https://placehold.co/900x1125/111115/ffffff?text=${encodeURIComponent(project.title)}'"
+                        alt="${project.title} — ${project.category}" 
+                        class="cover-photo absolute inset-0 w-full h-full object-cover brightness-[0.82] contrast-105"
+                    >
+                    <!-- Viñeta suave para legibilidad central -->
+                    <div class="absolute inset-0 bg-obsidian/25 group-hover:bg-obsidian/55 transition-colors duration-500"></div>
+
+                    <!-- Logotipo / Marca de agua centrado (se atenúa al hacer hover) -->
+                    <div class="brand-logo-overlay relative z-10 flex items-center justify-center pointer-events-none">
+                        ${project.logoHtml}
+                    </div>
+
+                    <!-- Oración breve revelada al colocar el cursor encima -->
+                    <div class="hover-pitch absolute inset-0 z-20 flex items-center justify-center px-6 sm:px-8 text-center pointer-events-none">
+                        <p class="text-xs sm:text-sm md:text-base font-medium text-crisp leading-relaxed max-w-[240px] drop-shadow">
+                            ${project.hoverOneLiner}
+                        </p>
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        /* -----------------------------------------------------------
+           3. CONTROL DE VISTAS (INICIO <-> DETALLE COMPLETO DE PROYECTO)
+        ------------------------------------------------------------ */
+        function openProject(index) {
+            const project = projectsData[index];
+            if (!project) return;
+
+            document.getElementById('pdCategory').textContent = project.category;
+            document.getElementById('pdYear').textContent = project.year;
+            document.getElementById('pdTitle').textContent = project.title;
+            document.getElementById('pdSummary').textContent = project.summary;
+            document.getElementById('pdClient').textContent = project.client;
+            document.getElementById('pdRole').textContent = project.role;
+            document.getElementById('pdDisciplines').textContent = project.disciplines;
+
+            const heroImg = document.getElementById('pdHeroImage');
+            heroImg.src = project.heroImage;
+            heroImg.onerror = () => {
+                heroImg.src = `https://placehold.co/1600x900/111115/ffffff?text=${encodeURIComponent(project.title)}`;
+            };
+
+            document.getElementById('pdChallenge').textContent = project.challenge;
+            document.getElementById('pdSolution').textContent = project.solution;
+            document.getElementById('activeProjectContext').value = `Caso de Estudio: ${project.title}`;
+
+            // Entregables
+            document.getElementById('pdDeliverables').innerHTML = project.deliverables.map(item => `
+                <span class="px-3.5 py-1.5 rounded-full bg-obsidian border border-hairline text-xs font-medium text-silver">
+                    ${item}
+                </span>
+            `).join('');
+
+            // Galería 4:5 con Lightbox
+            document.getElementById('pdGallery').innerHTML = project.gallery.map(piece => `
+                <figure onclick="openLightbox('${project.title.replace(/'/g, "\\'")}', '${piece.caption.replace(/'/g, "\\'")}', this.querySelector('img').src)" class="group cursor-pointer space-y-2.5">
+                    <div class="relative rounded-xl overflow-hidden bg-surface border border-hairline group-hover:border-crisp/40 aspect-[4/5] transition-colors">
+                        <img src="${piece.img}" onerror="this.src='https://placehold.co/900x1125/111115/ffffff?text=${encodeURIComponent(project.title)}'" alt="${piece.caption}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute bottom-3 right-3 px-3 py-1 rounded-full bg-obsidian/85 backdrop-blur-md border border-hairline text-[11px] font-medium text-crisp opacity-0 group-hover:opacity-100 transition-opacity">
+                            Ampliar ↗
+                        </div>
+                    </div>
+                    <figcaption class="text-xs text-silver leading-relaxed">${piece.caption}</figcaption>
+                </figure>
+            `).join('');
+
+            // Navegación secuencial cíclica (Anterior y Siguiente)
+            const total = projectsData.length;
+            const prevIndex = (index - 1 + total) % total;
+            const nextIndex = (index + 1) % total;
+
+            document.getElementById('pdPrevTitle').textContent = projectsData[prevIndex].title;
+            document.getElementById('pdPrevBtn').onclick = () => openProject(prevIndex);
+
+            document.getElementById('pdNextTitle').textContent = projectsData[nextIndex].title;
+            document.getElementById('pdNextBtn').onclick = () => openProject(nextIndex);
+
+            // Cambiar de vista
+            document.getElementById('homeView').classList.add('hidden');
+            const detailView = document.getElementById('projectDetailView');
+            detailView.classList.remove('hidden');
+            detailView.classList.remove('view-transition');
+            void detailView.offsetWidth;
+            detailView.classList.add('view-transition');
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function showHome(event) {
+            if (event) event.preventDefault();
+
+            document.getElementById('projectDetailView').classList.add('hidden');
+            document.getElementById('activeProjectContext').value = 'Portada Principal';
+
+            const homeView = document.getElementById('homeView');
+            homeView.classList.remove('hidden');
+            homeView.classList.remove('view-transition');
+            void homeView.offsetWidth;
+            homeView.classList.add('view-transition');
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function navigateToSection(event, sectionId) {
+            event.preventDefault();
+            const isDetailOpen = !document.getElementById('projectDetailView').classList.contains('hidden');
+
+            if (sectionId === 'contacto') {
+                const contactEl = document.getElementById('contacto');
+                if (contactEl) contactEl.scrollIntoView({ behavior: 'smooth' });
+                return;
+            }
+
+            if (isDetailOpen) {
+                showHome();
+                setTimeout(() => {
+                    const target = document.getElementById(sectionId);
+                    if (target) target.scrollIntoView({ behavior: 'smooth' });
+                }, 80);
+            } else {
+                const target = document.getElementById(sectionId);
+                if (target) target.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        function toggleMobileMenu(forceState) {
+            const panel = document.getElementById('mobileMenuPanel');
+            const iconOpen = document.getElementById('mobileMenuIconOpen');
+            const iconClose = document.getElementById('mobileMenuIconClose');
+            const shouldOpen = typeof forceState === 'boolean' ? forceState : panel.classList.contains('hidden');
+
+            if (shouldOpen) {
+                panel.classList.remove('hidden');
+                iconOpen.classList.add('hidden');
+                iconClose.classList.remove('hidden');
+            } else {
+                panel.classList.add('hidden');
+                iconOpen.classList.remove('hidden');
+                iconClose.classList.add('hidden');
+            }
+        }
+
+        /* -----------------------------------------------------------
+           4. LIGHTBOX MODAL (ZOOM DE MUESTRAS 4:5)
+        ------------------------------------------------------------ */
+        function openLightbox(title, desc, imgSrc) {
+            document.getElementById('lbTitle').textContent = title;
+            document.getElementById('lbDesc').textContent = desc;
+            document.getElementById('lbImage').src = imgSrc;
+            document.getElementById('lightboxModal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeLightbox(event) {
+            if (event && event.target !== event.currentTarget) return;
+            document.getElementById('lightboxModal').classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeLightbox();
+        });
+
+        /* -----------------------------------------------------------
+           5. COPIAR CORREO AL PORTAPAPELES (DOCUMENT.EXECCOMMAND)
+        ------------------------------------------------------------ */
+        function copyEmailAddress(btn) {
+            const email = 'the.aguirre.wrk@gmail.com';
+            const tempInput = document.createElement('input');
+            tempInput.value = email;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            tempInput.setSelectionRange(0, 99999);
+
+            try {
+                document.execCommand('copy');
+                const label = btn.querySelector('.copy-label');
+                label.textContent = '¡Dirección Copiada!';
+                btn.classList.remove('text-silver');
+                btn.classList.add('text-crisp', 'border-crisp/50');
+
+                setTimeout(() => {
+                    label.textContent = 'Copiar Dirección de Correo';
+                    btn.classList.remove('text-crisp', 'border-crisp/50');
+                    btn.classList.add('text-silver');
+                }, 2400);
+            } catch (err) {
+                console.error(err);
+            }
+
+            document.body.removeChild(tempInput);
+        }
+
+        /* -----------------------------------------------------------
+           6. ENVÍO COMPATIBLE CON NETLIFY FORMS
+        ------------------------------------------------------------ */
+        function handleNetlifyForm(event, form) {
+            event.preventDefault();
+            const formData = new FormData(form);
+            const feedback = form.querySelector('.form-feedback');
+
+            fetch('/', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                body: new URLSearchParams(formData).toString()
+            })
+            .then(() => {
+                if (feedback) feedback.classList.remove('hidden');
+                form.reset();
+                setTimeout(() => {
+                    if (feedback) feedback.classList.add('hidden');
+                }, 5000);
+            })
+            .catch(() => {
+                if (feedback) feedback.classList.remove('hidden');
+                form.reset();
+            });
+        }
+
+        /* -----------------------------------------------------------
+           7. INICIALIZACIÓN Y OBSERVADOR DE ENTRADA EN SCROLL
+        ------------------------------------------------------------ */
+        document.addEventListener('DOMContentLoaded', () => {
+            renderPortfolioGrid();
+
+            const animatedElements = document.querySelectorAll('.fade-in-up');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.08 });
+
+            animatedElements.forEach(el => observer.observe(el));
+        });
+    </script>
+</body>
+</html>
