@@ -784,8 +784,9 @@
                     Cerrar ✕
                 </button>
             </div>
-            <div class="bg-obsidian flex items-center justify-center aspect-[4/5] max-h-[78vh] mx-auto overflow-hidden">
+            <div id="lbMedia" class="bg-obsidian flex items-center justify-center aspect-[4/5] max-h-[78vh] mx-auto overflow-hidden">
                 <img id="lbImage" src="" alt="Vista ampliada" class="w-full h-full object-cover">
+                <video id="lbVideo" controls playsinline class="hidden w-full h-full object-contain"></video>
             </div>
         </div>
     </div>
@@ -814,10 +815,15 @@
                 challenge: 'Crear una indumentaria oficial para la Liga Mexicana del Pacífico Banamex capaz de rendir homenaje al legado histórico del club —incluyendo la memoria del campeonato de 1976 bajo el concepto «El Desierto hecho Oro»— y proyectar una estética contemporánea con lectura impecable en estadio y televisión.',
                 solution: 'Se articuló un sistema gráfico deportivo sustentado en proporciones tipográficas sólidas, alto contraste cromático y detalles conmemorativos integrados en la confección textil. Propuesta ganadora y seleccionada oficialmente para la temporada 2026-27.',
                 deliverables: ['Concepto Rector', 'Jersey Oficial 2026-27', 'Tipografía y Numeración', 'Parches Conmemorativos', 'Especificaciones Textiles'],
+                galleryLayout: 'bento',
                 gallery: [
-                    { img: 'https://images.unsplash.com/photo-1508344928928-7165b67de128?auto=format&fit=crop&w=900&h=1125&q=85', caption: 'Aplicación principal sobre indumentaria oficial LAMP.' },
-                    { img: 'https://images.unsplash.com/photo-1562077772-3bd90403f7f0?auto=format&fit=crop&w=900&h=1125&q=85', caption: 'Detalle de tipografía deportiva y acabados textiles.' },
-                    { img: 'https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=900&h=1125&q=85', caption: 'Dirección fotográfica editorial de lanzamiento.' }
+                    { img: 'https://images.unsplash.com/photo-1508344928928-7165b67de128?auto=format&fit=crop&w=900&h=1600&q=85', aspect: '9/16', caption: 'Aplicación principal sobre indumentaria oficial LAMP.' },
+                    { img: 'https://images.unsplash.com/photo-1562077772-3bd90403f7f0?auto=format&fit=crop&w=900&h=1125&q=85', aspect: '4/5', caption: 'Detalle de tipografía deportiva y acabados textiles.' },
+                    { img: 'https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=900&h=1125&q=85', aspect: '4/5', caption: 'Dirección fotográfica editorial de lanzamiento.' },
+                    { video: 'VIDEO_VERTICAL_NARANJEROS.mp4', aspect: '9/16', caption: 'Reel vertical de lanzamiento (formato 9:16).' },
+                    { img: 'https://placehold.co/1600x900/111115/ffffff?text=Jersey+oficial', aspect: '16/9', caption: 'Vista panorámica del jersey oficial.' },
+                    { img: 'https://placehold.co/900x900/111115/ffffff?text=Parche+y+bordado', aspect: '1/1', caption: 'Detalle de parche conmemorativo y bordado.' },
+                    { img: 'https://placehold.co/900x900/111115/ffffff?text=Etiqueta+interior', aspect: '1/1', caption: 'Etiqueta interior y especificaciones de colección.' }
                 ]
             },
             {
@@ -1130,18 +1136,56 @@
                 </span>
             `).join('');
 
-            // Galería 4:5 con Lightbox
-            document.getElementById('pdGallery').innerHTML = project.gallery.map(piece => `
-                <figure onclick="openLightbox('${project.title.replace(/'/g, "\\'")}', '${piece.caption.replace(/'/g, "\\'")}', this.querySelector('img').src)" class="group cursor-pointer space-y-2.5">
-                    <div class="relative rounded-xl overflow-hidden bg-surface border border-hairline group-hover:border-crisp/40 aspect-[4/5] transition-colors">
-                        <img src="${piece.img}" onerror="this.src='https://placehold.co/900x1125/111115/ffffff?text=${encodeURIComponent(project.title)}'" alt="${piece.caption}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
-                        <div class="absolute bottom-3 right-3 px-3 py-1 rounded-full bg-obsidian/85 backdrop-blur-md border border-hairline text-[11px] font-medium text-crisp opacity-0 group-hover:opacity-100 transition-opacity">
-                            Ampliar ↗
+            const gallery = document.getElementById('pdGallery');
+            const isBento = project.galleryLayout === 'bento';
+            const aspects = { '9/16': 'aspect-[9/16]', '4/5': 'aspect-[4/5]', '16/9': 'aspect-[16/9]', '1/1': 'aspect-[1/1]' };
+            const galleryItems = project.gallery.map((piece, pieceIndex) => {
+                const mediaClasses = 'w-full h-full object-cover group-hover:scale-105 transition-transform duration-500';
+                const videoSrc = piece.video === 'VIDEO_VERTICAL_NARANJEROS.mp4' ? 'VIDEO_VERTICAL_NARANJEROS.mp4.mp4' : piece.video;
+                const media = piece.video
+                    ? `<video src="${videoSrc}" autoplay muted loop playsinline class="${mediaClasses}"></video>`
+                    : `<img src="${piece.img}" onerror="this.onerror=null; this.src='https://placehold.co/900x1125/111115/ffffff?text=${encodeURIComponent(project.title)}'" alt="${piece.caption}" class="${mediaClasses}">`;
+                return `
+                    <figure data-piece-index="${pieceIndex}" class="group cursor-pointer space-y-2.5">
+                        <div class="relative rounded-xl overflow-hidden bg-surface border border-hairline group-hover:border-crisp/40 ${aspects[piece.aspect] || aspects['4/5']} transition-colors">
+                            ${media}
+                            <div class="absolute bottom-3 right-3 px-3 py-1 rounded-full bg-obsidian/85 backdrop-blur-md border border-hairline text-[11px] font-medium text-crisp opacity-0 group-hover:opacity-100 transition-opacity">
+                                Ampliar ↗
+                            </div>
                         </div>
+                        <figcaption class="text-xs text-silver leading-relaxed">${piece.caption}</figcaption>
+                    </figure>
+                `;
+            });
+
+            gallery.className = isBento
+                ? 'grid grid-cols-1 lg:grid-cols-3 gap-5 items-start'
+                : 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5';
+            gallery.innerHTML = isBento ? `
+                <div class="lg:col-span-1 flex flex-col gap-5">
+                    ${galleryItems[0]}
+                    ${galleryItems[3]}
+                </div>
+                <div class="lg:col-span-2 flex flex-col gap-5">
+                    <div class="grid grid-cols-2 gap-5">
+                        ${galleryItems[1]}
+                        ${galleryItems[2]}
                     </div>
-                    <figcaption class="text-xs text-silver leading-relaxed">${piece.caption}</figcaption>
-                </figure>
-            `).join('');
+                    ${galleryItems[4]}
+                    <div class="grid grid-cols-2 gap-5">
+                        ${galleryItems[5]}
+                        ${galleryItems[6]}
+                    </div>
+                </div>
+            ` : galleryItems.join('');
+
+            gallery.querySelectorAll('figure').forEach(figure => {
+                const piece = project.gallery[figure.dataset.pieceIndex];
+                figure.onclick = () => {
+                    const media = figure.querySelector(piece.video ? 'video' : 'img');
+                    openLightbox(project.title, piece.caption, media.currentSrc || media.src, Boolean(piece.video));
+                };
+            });
 
             // Navegación secuencial cíclica (Anterior y Siguiente)
             const total = projectsData.length;
@@ -1222,16 +1266,37 @@
         /* -----------------------------------------------------------
            4. LIGHTBOX MODAL (ZOOM DE MUESTRAS 4:5)
         ------------------------------------------------------------ */
-        function openLightbox(title, desc, imgSrc) {
+        function openLightbox(title, desc, mediaSrc, isVideo = false) {
+            const container = document.getElementById('lbMedia');
+            const image = document.getElementById('lbImage');
+            const video = document.getElementById('lbVideo');
+
             document.getElementById('lbTitle').textContent = title;
             document.getElementById('lbDesc').textContent = desc;
-            document.getElementById('lbImage').src = imgSrc;
+            container.classList.toggle('aspect-[4/5]', !isVideo);
+            container.classList.toggle('aspect-[9/16]', isVideo);
+            container.classList.toggle('max-w-[43.875vh]', isVideo);
+            image.classList.toggle('hidden', isVideo);
+            video.classList.toggle('hidden', !isVideo);
+
+            if (isVideo) {
+                video.src = mediaSrc;
+            } else {
+                image.src = mediaSrc;
+            }
+
             document.getElementById('lightboxModal').classList.remove('hidden');
             document.body.style.overflow = 'hidden';
         }
 
         function closeLightbox(event) {
             if (event && event.target !== event.currentTarget) return;
+            const video = document.getElementById('lbVideo');
+            if (video.hasAttribute('src')) {
+                video.pause();
+                video.removeAttribute('src');
+                video.load();
+            }
             document.getElementById('lightboxModal').classList.add('hidden');
             document.body.style.overflow = '';
         }
