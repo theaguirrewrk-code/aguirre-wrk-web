@@ -148,7 +148,7 @@
         <div class="max-w-7xl mx-auto px-5 sm:px-8 h-20 flex items-center justify-between gap-4">
             
             <!-- Izquierda: Logotipo Oficial 'AGUIRRE_LOGO.png' / wordmark 'aguirre.' como Back to Home -->
-            <a href="#" onclick="showHome(event)" class="flex items-center select-none group py-0 transition-transform duration-300 hover:scale-[1.02] shrink-0" aria-label="Volver al Inicio — Jose Aguirre" title="Inicio — Jose Aguirre">
+            <a href="#" onclick="showHome(event)" class="flex items-center select-none group py-0 transition-transform duration-300 hover:scale-[1.02] shrink-0 overflow-hidden" aria-label="Volver al Inicio — Jose Aguirre" title="Inicio — Jose Aguirre">
                 <img 
                     src="AGUIRRE_LOGO.png" 
                     alt="Jose Aguirre" 
@@ -278,14 +278,14 @@
              SECCIÓN #sobre-mi: PRESENTACIÓN EDITORIAL MONOCROMÁTICA
         ========================================================== -->
         <section id="sobre-mi" class="relative w-full py-24 sm:py-32 bg-obsidian border-t border-hairline overflow-hidden">
-            <!-- Logo/Firma oficial de fondo con transparencia sutil -->
-            <div class="pointer-events-none select-none absolute inset-0 hidden lg:flex items-center justify-center overflow-hidden opacity-[0.07]">
+            <!-- Logo/Firma oficial de fondo SOLO en escritorio (lg+) -->
+            <div class="hidden lg:flex pointer-events-none select-none absolute inset-0 items-center justify-center overflow-hidden opacity-[0.07]">
                 <img 
                     src="AGUIRRE_LOGO.png" 
                     alt="" 
                     aria-hidden="true"
                     style="mix-blend-mode: lighten;"
-                    class="w-[125%] sm:w-[95%] max-w-6xl h-auto object-contain"
+                    class="w-[95%] max-w-6xl h-auto object-contain"
                 >
             </div>
 
@@ -293,7 +293,7 @@
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
                     
                     <!-- Columna Izquierda: Introducción de Autor -->
-                    <div class="relative isolate lg:col-span-4 space-y-5 order-2 lg:order-1">
+                    <div class="relative lg:col-span-4 space-y-5 order-2 lg:order-1">
                         <span class="inline-block text-xs font-medium tracking-[0.2em] uppercase text-silver">
                             Hola, soy
                         </span>
@@ -625,7 +625,7 @@
                         Galería de Piezas y Aplicaciones
                     </h2>
                 </div>
-                <div id="pdGallery" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                <div id="pdGallery" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 items-start">
                     <!-- Se llena dinámicamente -->
                 </div>
             </div>
@@ -784,9 +784,9 @@
                     Cerrar ✕
                 </button>
             </div>
-            <div id="lbMedia" class="bg-obsidian flex items-center justify-center aspect-[4/5] max-h-[78vh] mx-auto overflow-hidden">
+            <div class="bg-obsidian flex items-center justify-center aspect-[4/5] max-h-[78vh] mx-auto overflow-hidden">
                 <img id="lbImage" src="" alt="Vista ampliada" class="w-full h-full object-cover">
-                <video id="lbVideo" controls playsinline class="hidden w-full h-full object-contain"></video>
+                <video id="lbVideo" src="" controls playsinline class="hidden w-full h-full object-contain"></video>
             </div>
         </div>
     </div>
@@ -802,7 +802,7 @@
             {
                 id: 'naranjeros',
                 title: 'Naranjeros de Hermosillo',
-                logoHtml: `<div class="text-center select-none"><span class="block font-extrabold italic tracking-tighter text-2xl sm:text-3xl md:text-4xl text-crisp drop-shadow-md">NARANJEROS</span><span class="block text-[9px] sm:text-[10px] tracking-[0.35em] uppercase text-crisp/90 font-semibold mt-0.5">HERMOSILLO</span></div>`,
+                logoHtml: `<img src="LOGO_NARANJEROS.png" alt="Naranjeros de Hermosillo" style="mix-blend-mode: lighten;" class="w-[74%] max-w-[260px] h-auto object-contain drop-shadow-md">`,
                 hoverOneLiner: 'Actualizar un legado deportivo histórico en una indumentaria oficial.',
                 category: 'Identidad Deportiva',
                 year: '2026',
@@ -810,6 +810,7 @@
                 role: 'Jose Aguirre — Dirección de Arte & Diseño de Indumentaria',
                 disciplines: 'Dirección Creativa, Indumentaria Oficial, Tipografía Deportiva',
                 summary: 'Diseño oficial del jersey conmemorativo «El Desierto hecho Oro» para la temporada 2026-27 de la Liga Mexicana del Pacífico Banamex.',
+                cardVideo: 'PORTADA_NARANJEROS.mp4.mp4',
                 cardImage: 'https://images.unsplash.com/photo-1508344928928-7165b67de128?auto=format&fit=crop&w=900&h=1125&q=85',
                 heroImage: 'https://images.unsplash.com/photo-1508344928928-7165b67de128?auto=format&fit=crop&w=1600&h=900&q=85',
                 challenge: 'Crear una indumentaria oficial para la Liga Mexicana del Pacífico Banamex capaz de rendir homenaje al legado histórico del club —incluyendo la memoria del campeonato de 1976 bajo el concepto «El Desierto hecho Oro»— y proyectar una estética contemporánea con lectura impecable en estadio y televisión.',
@@ -820,10 +821,10 @@
                     { img: 'https://images.unsplash.com/photo-1508344928928-7165b67de128?auto=format&fit=crop&w=900&h=1600&q=85', aspect: '9/16', caption: 'Aplicación principal sobre indumentaria oficial LAMP.' },
                     { img: 'https://images.unsplash.com/photo-1562077772-3bd90403f7f0?auto=format&fit=crop&w=900&h=1125&q=85', aspect: '4/5', caption: 'Detalle de tipografía deportiva y acabados textiles.' },
                     { img: 'https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=900&h=1125&q=85', aspect: '4/5', caption: 'Dirección fotográfica editorial de lanzamiento.' },
-                    { video: 'VIDEO_VERTICAL_NARANJEROS.mp4', aspect: '9/16', caption: 'Reel vertical de lanzamiento (formato 9:16).' },
-                    { img: 'https://placehold.co/1600x900/111115/ffffff?text=Jersey+oficial', aspect: '16/9', caption: 'Vista panorámica del jersey oficial.' },
-                    { img: 'https://placehold.co/900x900/111115/ffffff?text=Parche+y+bordado', aspect: '1/1', caption: 'Detalle de parche conmemorativo y bordado.' },
-                    { img: 'https://placehold.co/900x900/111115/ffffff?text=Etiqueta+interior', aspect: '1/1', caption: 'Etiqueta interior y especificaciones de colección.' }
+                    { video: 'REEL_NARANJEROS.mp4', aspect: '9/16', caption: 'Reel vertical de lanzamiento (formato 9:16).' },
+                    { img: 'https://placehold.co/1600x900/111115/ffffff?text=Foto+Horizontal+16:9', aspect: '16/9', caption: 'Visual panorámico del sistema y jersey oficial.' },
+                    { img: 'https://placehold.co/900x900/111115/ffffff?text=Detalle+1', aspect: '1/1', caption: 'Detalle de parche conmemorativo y bordado.' },
+                    { img: 'https://placehold.co/900x900/111115/ffffff?text=Detalle+2', aspect: '1/1', caption: 'Etiqueta interior y especificaciones de colección.' }
                 ]
             },
             {
@@ -1079,13 +1080,11 @@
 
             grid.innerHTML = projectsData.map((project, index) => `
                 <article onclick="openProject(${index})" class="project-card group aspect-[4/5] w-full cursor-pointer flex items-center justify-center p-6 sm:p-8" aria-label="${project.title} — ${project.hoverOneLiner}">
-                    <!-- Fotografía de portada en proporción vertical 4:5 -->
-                    <img 
-                        src="${project.cardImage}" 
-                        onerror="this.src='https://placehold.co/900x1125/111115/ffffff?text=${encodeURIComponent(project.title)}'"
-                        alt="${project.title} — ${project.category}" 
-                        class="cover-photo absolute inset-0 w-full h-full object-cover brightness-[0.82] contrast-105"
-                    >
+                    <!-- Video en bucle 4:5 o fotografía de portada -->
+                    ${project.cardVideo
+                        ? `<video src="${project.cardVideo}" poster="${project.cardImage}" autoplay loop muted playsinline class="cover-photo absolute inset-0 w-full h-full object-cover brightness-[0.82] contrast-105"></video>`
+                        : `<img src="${project.cardImage}" onerror="this.src='https://placehold.co/900x1125/111115/ffffff?text=${encodeURIComponent(project.title)}'" alt="${project.title} — ${project.category}" class="cover-photo absolute inset-0 w-full h-full object-cover brightness-[0.82] contrast-105">`
+                    }
                     <!-- Viñeta suave para legibilidad central -->
                     <div class="absolute inset-0 bg-obsidian/25 group-hover:bg-obsidian/55 transition-colors duration-500"></div>
 
@@ -1111,6 +1110,11 @@
             const project = projectsData[index];
             if (!project) return;
 
+            // Contexto del formulario de contacto
+            const contextInput = document.getElementById('activeProjectContext');
+            if (contextInput) contextInput.value = project.title;
+
+            // Encabezado y ficha técnica
             document.getElementById('pdCategory').textContent = project.category;
             document.getElementById('pdYear').textContent = project.year;
             document.getElementById('pdTitle').textContent = project.title;
@@ -1119,73 +1123,84 @@
             document.getElementById('pdRole').textContent = project.role;
             document.getElementById('pdDisciplines').textContent = project.disciplines;
 
+            // Imagen principal panorámica 16:9
             const heroImg = document.getElementById('pdHeroImage');
             heroImg.src = project.heroImage;
+            heroImg.alt = `${project.title} — Visual Principal`;
             heroImg.onerror = () => {
                 heroImg.src = `https://placehold.co/1600x900/111115/ffffff?text=${encodeURIComponent(project.title)}`;
             };
 
+            // Diagnóstico, solución y entregables
             document.getElementById('pdChallenge').textContent = project.challenge;
             document.getElementById('pdSolution').textContent = project.solution;
-            document.getElementById('activeProjectContext').value = `Caso de Estudio: ${project.title}`;
 
-            // Entregables
-            document.getElementById('pdDeliverables').innerHTML = project.deliverables.map(item => `
-                <span class="px-3.5 py-1.5 rounded-full bg-obsidian border border-hairline text-xs font-medium text-silver">
+            const deliverablesEl = document.getElementById('pdDeliverables');
+            deliverablesEl.innerHTML = project.deliverables.map(item => `
+                <span class="px-3.5 py-1.5 rounded-full bg-obsidian border border-hairline text-xs font-medium text-crisp">
                     ${item}
                 </span>
             `).join('');
 
-            const gallery = document.getElementById('pdGallery');
-            const isBento = project.galleryLayout === 'bento';
-            const aspects = { '9/16': 'aspect-[9/16]', '4/5': 'aspect-[4/5]', '16/9': 'aspect-[16/9]', '1/1': 'aspect-[1/1]' };
-            const galleryItems = project.gallery.map((piece, pieceIndex) => {
-                const mediaClasses = 'w-full h-full object-cover group-hover:scale-105 transition-transform duration-500';
-                const videoSrc = piece.video === 'VIDEO_VERTICAL_NARANJEROS.mp4' ? 'VIDEO_VERTICAL_NARANJEROS.mp4.mp4' : piece.video;
-                const media = piece.video
-                    ? `<video src="${videoSrc}" autoplay muted loop playsinline class="${mediaClasses}"></video>`
-                    : `<img src="${piece.img}" onerror="this.onerror=null; this.src='https://placehold.co/900x1125/111115/ffffff?text=${encodeURIComponent(project.title)}'" alt="${piece.caption}" class="${mediaClasses}">`;
-                return `
-                    <figure data-piece-index="${pieceIndex}" class="group cursor-pointer space-y-2.5">
-                        <div class="relative rounded-xl overflow-hidden bg-surface border border-hairline group-hover:border-crisp/40 ${aspects[piece.aspect] || aspects['4/5']} transition-colors">
-                            ${media}
-                            <div class="absolute bottom-3 right-3 px-3 py-1 rounded-full bg-obsidian/85 backdrop-blur-md border border-hairline text-[11px] font-medium text-crisp opacity-0 group-hover:opacity-100 transition-opacity">
-                                Ampliar ↗
-                            </div>
-                        </div>
-                        <figcaption class="text-xs text-silver leading-relaxed">${piece.caption}</figcaption>
-                    </figure>
-                `;
-            });
-
-            gallery.className = isBento
-                ? 'grid grid-cols-1 lg:grid-cols-3 gap-5 items-start'
-                : 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5';
-            gallery.innerHTML = isBento ? `
-                <div class="lg:col-span-1 flex flex-col gap-5">
-                    ${galleryItems[0]}
-                    ${galleryItems[3]}
-                </div>
-                <div class="lg:col-span-2 flex flex-col gap-5">
-                    <div class="grid grid-cols-2 gap-5">
-                        ${galleryItems[1]}
-                        ${galleryItems[2]}
-                    </div>
-                    ${galleryItems[4]}
-                    <div class="grid grid-cols-2 gap-5">
-                        ${galleryItems[5]}
-                        ${galleryItems[6]}
-                    </div>
-                </div>
-            ` : galleryItems.join('');
-
-            gallery.querySelectorAll('figure').forEach(figure => {
-                const piece = project.gallery[figure.dataset.pieceIndex];
-                figure.onclick = () => {
-                    const media = figure.querySelector(piece.video ? 'video' : 'img');
-                    openLightbox(project.title, piece.caption, media.currentSrc || media.src, Boolean(piece.video));
+            // Galería 4:5 / 9:16 / Bento con soporte para imagen o video + Lightbox
+            const galleryEl = document.getElementById('pdGallery');
+            const renderPiece = (piece, forcedAspect) => {
+                if (!piece) return '';
+                const isVideo = Boolean(piece.video);
+                const mediaSrc = isVideo ? piece.video : piece.img;
+                const aspectKey = forcedAspect || piece.aspect || '4/5';
+                const aspectMap = {
+                    '9/16': 'aspect-[9/16]',
+                    '16/9': 'aspect-[16/9]',
+                    '1/1': 'aspect-square',
+                    '4/5': 'aspect-[4/5]'
                 };
-            });
+                const aspectClass = aspectMap[aspectKey] || 'aspect-[4/5]';
+                const safeTitle = project.title.replace(/'/g, "\\'");
+                const safeCaption = piece.caption.replace(/'/g, "\\'");
+
+                const mediaHtml = isVideo
+                    ? `<video src="${mediaSrc}" autoplay loop muted playsinline class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"></video>`
+                    : `<img src="${mediaSrc}" onerror="this.src='https://placehold.co/900x1125/111115/ffffff?text=${encodeURIComponent(project.title)}'" alt="${piece.caption}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">`;
+
+                return `
+                <figure onclick="openLightbox('${safeTitle}', '${safeCaption}', '${mediaSrc}', ${isVideo}, '${aspectKey}')" class="group cursor-pointer space-y-2.5">
+                    <div class="relative rounded-xl overflow-hidden bg-surface border border-hairline group-hover:border-crisp/40 ${aspectClass} transition-colors">
+                        ${mediaHtml}
+                        <div class="absolute bottom-3 right-3 px-3 py-1 rounded-full bg-obsidian/85 backdrop-blur-md border border-hairline text-[11px] font-medium text-crisp opacity-0 group-hover:opacity-100 transition-opacity">
+                            ${isVideo ? 'Reproducir ↗' : 'Ampliar ↗'}
+                        </div>
+                    </div>
+                    <figcaption class="text-xs text-silver leading-relaxed">${piece.caption}</figcaption>
+                </figure>
+                `;
+            };
+
+            if (project.galleryLayout === 'bento' && project.gallery.length >= 7) {
+                galleryEl.className = 'grid grid-cols-1 lg:grid-cols-3 gap-5 items-start';
+                galleryEl.innerHTML = `
+                    <!-- Columna Izquierda: Foto alta (azul) + Reel vertical 9:16 (verde) -->
+                    <div class="lg:col-span-1 flex flex-col gap-5">
+                        ${renderPiece(project.gallery[0], '9/16')}
+                        ${renderPiece(project.gallery[3], '9/16')}
+                    </div>
+                    <!-- Columna Derecha: 2 fotos arriba + 1 panorámica en medio + 2 cuadros abajo -->
+                    <div class="lg:col-span-2 flex flex-col gap-5">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                            ${renderPiece(project.gallery[1], '4/5')}
+                            ${renderPiece(project.gallery[2], '4/5')}
+                        </div>
+                        ${renderPiece(project.gallery[4], '16/9')}
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                            ${renderPiece(project.gallery[5], '1/1')}
+                            ${renderPiece(project.gallery[6], '1/1')}
+                        </div>
+                    </div>
+                `;
+            } else {
+                galleryEl.className = 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 items-start';
+                galleryEl.innerHTML = project.gallery.map(piece => renderPiece(piece)).join('');
+            }
 
             // Navegación secuencial cíclica (Anterior y Siguiente)
             const total = projectsData.length;
@@ -1264,25 +1279,30 @@
         }
 
         /* -----------------------------------------------------------
-           4. LIGHTBOX MODAL (ZOOM DE MUESTRAS 4:5)
+           4. LIGHTBOX MODAL (ZOOM DE MUESTRAS 4:5 / 9:16: IMAGEN O VIDEO)
         ------------------------------------------------------------ */
-        function openLightbox(title, desc, mediaSrc, isVideo = false) {
-            const container = document.getElementById('lbMedia');
-            const image = document.getElementById('lbImage');
-            const video = document.getElementById('lbVideo');
-
+        function openLightbox(title, desc, mediaSrc, isVideo = false, aspectMode = '4/5') {
             document.getElementById('lbTitle').textContent = title;
             document.getElementById('lbDesc').textContent = desc;
-            container.classList.toggle('aspect-[4/5]', !isVideo);
-            container.classList.toggle('aspect-[9/16]', isVideo);
-            container.classList.toggle('max-w-[43.875vh]', isVideo);
-            image.classList.toggle('hidden', isVideo);
-            video.classList.toggle('hidden', !isVideo);
+
+            const lbImg = document.getElementById('lbImage');
+            const lbVid = document.getElementById('lbVideo');
+            const lbContainer = lbImg.parentElement;
+
+            lbContainer.classList.remove('aspect-[4/5]', 'aspect-[9/16]');
+            lbContainer.classList.add(aspectMode === '9/16' ? 'aspect-[9/16]' : 'aspect-[4/5]');
 
             if (isVideo) {
-                video.src = mediaSrc;
+                lbImg.classList.add('hidden');
+                lbVid.classList.remove('hidden');
+                lbVid.src = mediaSrc;
+                lbVid.play().catch(() => {});
             } else {
-                image.src = mediaSrc;
+                lbVid.pause();
+                lbVid.src = '';
+                lbVid.classList.add('hidden');
+                lbImg.classList.remove('hidden');
+                lbImg.src = mediaSrc;
             }
 
             document.getElementById('lightboxModal').classList.remove('hidden');
@@ -1291,11 +1311,10 @@
 
         function closeLightbox(event) {
             if (event && event.target !== event.currentTarget) return;
-            const video = document.getElementById('lbVideo');
-            if (video.hasAttribute('src')) {
-                video.pause();
-                video.removeAttribute('src');
-                video.load();
+            const lbVid = document.getElementById('lbVideo');
+            if (lbVid) {
+                lbVid.pause();
+                lbVid.src = '';
             }
             document.getElementById('lightboxModal').classList.add('hidden');
             document.body.style.overflow = '';
