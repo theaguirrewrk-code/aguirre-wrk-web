@@ -225,26 +225,16 @@
     <main id="homeView" class="pt-20">
 
         <!-- BANNER PRINCIPAL (HERO SHOWREEL EN BUCLE — SIN BARRA DIVISORIA INFERIOR) -->
-        <section class="relative w-full min-h-[88vh] flex items-center justify-center overflow-hidden hero-fallback-bg">
+        <section class="w-full relative overflow-hidden bg-[#0a0a0c] min-h-[70vh] sm:min-h-[78vh] flex items-center justify-center">
             
-            <!-- Video Showreel en bucle -->
-            <video 
-                id="heroShowreelVideo"
-                class="absolute inset-0 w-full h-full object-cover pointer-events-none grayscale contrast-110"
-                src="showreel.mp4"
-                autoplay 
-                loop 
-                muted 
-                playsinline
-                poster="https://images.unsplash.com/photo-1508344928928-7165b67de128?auto=format&fit=crop&w=1600&q=80"
-                onerror="this.style.display='none';"
-            ></video>
+            <!-- Video de fondo en bucle -->
+            <video src="VIDEO_BANNER.mp4" poster="PORTADA_urias.png" autoplay loop muted playsinline preload="auto" class="absolute inset-0 z-0 w-full h-full object-cover brightness-[0.82] contrast-105 pointer-events-none"></video>
 
-            <!-- Degradado editorial oscuro para contraste tipográfico -->
-            <div class="absolute inset-0 pointer-events-none bg-gradient-to-b from-obsidian/70 via-obsidian/75 to-obsidian"></div>
+            <!-- Capa oscura para contraste tipográfico -->
+            <div class="absolute inset-0 z-[5] bg-black/55 pointer-events-none"></div>
 
             <!-- Contenido Central del Banner -->
-            <div class="relative z-10 max-w-4xl mx-auto px-6 text-center py-20">
+            <div class="relative z-10 max-w-5xl mx-auto px-6 py-24 sm:py-32 text-center">
                 <span class="inline-block text-[11px] sm:text-xs font-semibold tracking-[0.22em] uppercase text-silver mb-5">
                     PORTAFOLIO DE AUTOR • DIRECCIÓN CREATIVA
                 </span>
@@ -816,19 +806,25 @@
                 disciplines: 'Dirección Creativa, Indumentaria Oficial, Tipografía Deportiva',
                 summary: 'Diseño oficial del jersey conmemorativo «El Desierto hecho Oro» para la temporada 2026-27 de la Liga Mexicana del Pacífico Banamex.',
                 cardVideo: 'PORTADA_NARANJEROS.mp4.mp4',
+                cardPoster: 'PORTADA DE PORTADA_NARANJEROS.mp4.png',
                 heroImage: 'https://images.unsplash.com/photo-1508344928928-7165b67de128?auto=format&fit=crop&w=1600&h=900&q=85',
                 challenge: 'Crear una indumentaria oficial para la Liga Mexicana del Pacífico Banamex capaz de rendir homenaje al legado histórico del club —incluyendo la memoria del campeonato de 1976 bajo el concepto «El Desierto hecho Oro»— y proyectar una estética contemporánea con lectura impecable en estadio y televisión.',
                 solution: 'Se articuló un sistema gráfico deportivo sustentado en proporciones tipográficas sólidas, alto contraste cromático y detalles conmemorativos integrados en la confección textil. Propuesta ganadora y seleccionada oficialmente para la temporada 2026-27.',
                 deliverables: ['Concepto Rector', 'Jersey Oficial 2026-27', 'Tipografía y Numeración', 'Parches Conmemorativos', 'Especificaciones Textiles'],
                 galleryLayout: 'bento',
                 gallery: [
-                    { img: 'https://images.unsplash.com/photo-1508344928928-7165b67de128?auto=format&fit=crop&w=900&h=1600&q=85', aspect: '9/16', caption: 'Aplicación principal sobre indumentaria oficial LAMP.' },
-                    { img: 'https://images.unsplash.com/photo-1562077772-3bd90403f7f0?auto=format&fit=crop&w=900&h=1125&q=85', aspect: '4/5', caption: 'Detalle de tipografía deportiva y acabados textiles.' },
-                    { img: 'https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=900&h=1125&q=85', aspect: '4/5', caption: 'Dirección fotográfica editorial de lanzamiento.' },
-                    { video: 'VIDEO_VERTICAL_NARANJEROS.mp4.mp4', aspect: '9/16', caption: 'Reel vertical de lanzamiento (formato 9:16).' },
-                    { img: 'https://placehold.co/1600x900/111115/ffffff?text=Foto+Horizontal+16:9', aspect: '16/9', caption: 'Visual panorámico del sistema y jersey oficial.' },
-                    { img: 'https://placehold.co/900x900/111115/ffffff?text=Detalle+1', aspect: '1/1', caption: 'Detalle de parche conmemorativo y bordado.' },
-                    { img: 'https://placehold.co/900x900/111115/ffffff?text=Detalle+2', aspect: '1/1', caption: 'Etiqueta interior y especificaciones de colección.' }
+                    { video: 'VIDEO_VERTICAL_NARANJEROS.mp4.mp4', poster: 'PORTADA_VIDEO_VERTICAL_NARANJEROS.mp4.png', aspect: '9/16', caption: 'Reel vertical de lanzamiento (formato 9:16).' },
+                    { img: 'MUESTRA_3.png', aspect: '4/5', caption: 'Detalle de tipografía deportiva y acabados textiles.' },
+                    { img: 'MUESTRA_4.png', aspect: '4/5', caption: 'Dirección fotográfica editorial de lanzamiento.' },
+                    { empty: true, aspect: '9/16', caption: '' },
+                    { video: 'rangel.mp4.mp4', poster: 'PORTADA_rangel.png', aspect: '16/9', caption: 'Vista panorámica del jersey oficial.' },
+                    { img: 'NARANJEROS_GALERIA_05.jpg', aspect: '1/1', caption: 'Detalle de parche conmemorativo y bordado.' },
+                    { img: 'NARANJEROS_GALERIA_06.jpg', aspect: '1/1', caption: 'Etiqueta interior y especificaciones de colección.' },
+                    { img: 'WALLPAPER_NARANJEROS.jpeg', aspect: '16/9', caption: 'Jersey conmemorativo «El Desierto hecho Oro».' },
+                    { img: 'MUESTRA_2.png', aspect: '4/5', caption: 'Aplicación de indumentaria oficial.' },
+                    { img: 'NARANJEROS_GALERIA_09.jpg', aspect: '4/5', caption: 'Bateador con jersey oficial.' },
+                    { img: 'MUESTRA_1.png', aspect: '4/5', caption: 'Detalle de gorra y jersey Hermosillo.' },
+                    { img: 'NARANJEROS_GALERIA_11.jpg', aspect: '1/1', caption: 'Detalle de acabado final.' }
                 ]
             },
             {
@@ -1086,7 +1082,7 @@
                 <article onclick="openProject(${index})" class="project-card group aspect-[4/5] w-full cursor-pointer flex items-center justify-center p-6 sm:p-8${project.id === 'naranjeros' ? ' project-card--naranjeros' : ''}" aria-label="${project.title} — ${project.hoverOneLiner}">
                     <!-- Video en bucle 4:5 o fotografía de portada -->
                     ${project.cardVideo
-                        ? `<video src="${project.cardVideo}" autoplay loop muted playsinline preload="auto" class="cover-photo absolute inset-0 z-0 w-full h-full object-cover brightness-[0.82] contrast-105 pointer-events-none"></video>`
+                        ? `<video src="${project.cardVideo}" poster="${project.cardPoster}" autoplay loop muted playsinline preload="auto" class="cover-photo absolute inset-0 z-0 w-full h-full object-cover brightness-[0.82] contrast-105 pointer-events-none"></video>`
                         : `<img src="${project.cardImage}" onerror="this.src='https://placehold.co/900x1125/111115/ffffff?text=${encodeURIComponent(project.title)}'" alt="${project.title} — ${project.category}" class="cover-photo absolute inset-0 w-full h-full object-cover brightness-[0.82] contrast-105">`
                     }
                     <!-- Viñeta suave para legibilidad central -->
@@ -1151,11 +1147,10 @@
 
             // Galería 4:5 / 9:16 / Bento con soporte para imagen o video + Lightbox
             const galleryEl = document.getElementById('pdGallery');
-            const renderPiece = (piece, forcedAspect) => {
-                if (!piece) return '';
-                const isVideo = Boolean(piece.video);
-                const mediaSrc = isVideo ? piece.video : piece.img;
-                const aspectKey = forcedAspect || piece.aspect || '4/5';
+            const renderGalleryCard = (item, stretch = false) => {
+                const isVideo = Boolean(item.video);
+                const mediaSrc = isVideo ? item.video : item.img;
+                const aspectKey = item.aspect || '4/5';
                 const aspectMap = {
                     '9/16': 'aspect-[9/16]',
                     '16/9': 'aspect-[16/9]',
@@ -1163,22 +1158,31 @@
                     '4/5': 'aspect-[4/5]'
                 };
                 const aspectClass = aspectMap[aspectKey] || 'aspect-[4/5]';
+
+                if (item.empty) {
+                    return `
+                <div class="flex flex-col h-full gap-2">
+                    <div class="${aspectClass} lg:h-full w-full rounded-xl bg-[#111115]/60 border border-dashed border-white/10"></div>
+                </div>
+                `;
+                }
+
                 const safeTitle = project.title.replace(/'/g, "\\'");
-                const safeCaption = piece.caption.replace(/'/g, "\\'");
+                const safeCaption = item.caption.replace(/'/g, "\\'");
 
                 const mediaHtml = isVideo
-                    ? `<video src="${mediaSrc}" autoplay loop muted playsinline preload="auto" class="w-full h-full object-cover"></video>`
-                    : `<img src="${mediaSrc}" onerror="this.src='https://placehold.co/900x1125/111115/ffffff?text=${encodeURIComponent(project.title)}'" alt="${piece.caption}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">`;
+                    ? `<video src="${item.video}" ${item.poster ? `poster="${item.poster}"` : ''} autoplay loop muted playsinline preload="auto" class="w-full h-full object-cover pointer-events-none"></video>`
+                    : `<img src="${mediaSrc}" onerror="this.src='https://placehold.co/900x1125/111115/ffffff?text=${encodeURIComponent(project.title)}'" alt="${item.caption}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">`;
 
                 return `
-                <figure onclick="openLightbox('${safeTitle}', '${safeCaption}', '${mediaSrc}', ${isVideo}, '${aspectKey}')" class="group cursor-pointer space-y-2.5">
-                    <div class="relative rounded-xl overflow-hidden bg-surface border border-hairline group-hover:border-crisp/40 ${aspectClass} transition-colors">
+                <figure onclick="openLightbox('${safeTitle}', '${safeCaption}', '${mediaSrc}', ${isVideo}, '${aspectKey}')" class="group cursor-pointer space-y-2.5${stretch ? ' lg:row-span-2 lg:grid lg:h-full lg:grid-rows-subgrid lg:space-y-0' : ''}">
+                    <div class="relative rounded-xl overflow-hidden bg-surface border border-hairline group-hover:border-crisp/40 ${aspectClass} transition-colors${stretch ? ' lg:h-full' : ''}">
                         ${mediaHtml}
-                        <div class="absolute bottom-3 right-3 px-3 py-1 rounded-full bg-obsidian/85 backdrop-blur-md border border-hairline text-[11px] font-medium text-crisp opacity-0 group-hover:opacity-100 transition-opacity">
-                            ${isVideo ? 'Reproducir ↗' : 'Ampliar ↗'}
-                        </div>
+                        ${isVideo ? '' : `<div class="absolute bottom-3 right-3 px-3 py-1 rounded-full bg-obsidian/85 backdrop-blur-md border border-hairline text-[11px] font-medium text-crisp opacity-0 group-hover:opacity-100 transition-opacity">
+                            Ampliar ↗
+                        </div>`}
                     </div>
-                    <figcaption class="text-xs text-silver leading-relaxed">${piece.caption}</figcaption>
+                    <figcaption class="text-xs text-silver leading-relaxed">${item.caption}</figcaption>
                 </figure>
                 `;
             };
@@ -1188,25 +1192,33 @@
                 galleryEl.innerHTML = `
                     <!-- Columna Izquierda: Foto alta (azul) + Reel vertical 9:16 (verde) -->
                     <div class="lg:col-span-1 flex flex-col gap-5">
-                        ${renderPiece(project.gallery[0], '9/16')}
-                        ${renderPiece(project.gallery[3], '9/16')}
+                        ${renderGalleryCard(project.gallery[0])}
+                        ${renderGalleryCard(project.gallery[3])}
                     </div>
                     <!-- Columna Derecha: 2 fotos arriba + 1 panorámica en medio + 2 cuadros abajo -->
                     <div class="lg:col-span-2 flex flex-col gap-5">
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                            ${renderPiece(project.gallery[1], '4/5')}
-                            ${renderPiece(project.gallery[2], '4/5')}
+                            ${renderGalleryCard(project.gallery[1])}
+                            ${renderGalleryCard(project.gallery[2])}
                         </div>
-                        ${renderPiece(project.gallery[4], '16/9')}
+                        ${renderGalleryCard(project.gallery[4])}
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                            ${renderPiece(project.gallery[5], '1/1')}
-                            ${renderPiece(project.gallery[6], '1/1')}
+                            ${renderGalleryCard(project.gallery[5])}
+                            ${renderGalleryCard(project.gallery[6])}
                         </div>
                     </div>
+                    ${project.gallery.length > 7 ? `
+                    <div class="lg:col-span-3 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[20fr_9fr] gap-5 lg:gap-y-2.5 items-stretch">
+                        ${project.gallery.slice(7, 9).map(item => renderGalleryCard(item, true)).join('')}
+                    </div>` : ''}
+                    ${project.gallery.length > 9 ? `
+                    <div class="lg:col-span-3 grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-[4fr_4fr_5fr] gap-5 lg:gap-y-2.5 items-stretch">
+                        ${project.gallery.slice(9, 12).map(item => renderGalleryCard(item, true)).join('')}
+                    </div>` : ''}
                 `;
             } else {
                 galleryEl.className = 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 items-start';
-                galleryEl.innerHTML = project.gallery.map(piece => renderPiece(piece)).join('');
+                galleryEl.innerHTML = project.gallery.map(item => renderGalleryCard(item)).join('');
             }
 
             // Navegación secuencial cíclica (Anterior y Siguiente)
