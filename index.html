@@ -153,12 +153,12 @@
         <div class="max-w-7xl mx-auto px-5 sm:px-8 h-20 flex items-center justify-between gap-4">
             
             <!-- Izquierda: Logotipo Oficial 'AGUIRRE_LOGO.png' / wordmark 'aguirre.' como Back to Home -->
-            <a href="#" onclick="showHome(event)" class="flex items-center shrink-0 py-0 select-none group transition-transform duration-300 hover:scale-[1.02]" aria-label="Volver al Inicio — Jose Aguirre" title="Inicio — Jose Aguirre">
+            <a href="#" onclick="showHome(event)" class="flex items-center shrink-0 focus:outline-none py-0 select-none group transition-transform duration-300 hover:scale-[1.02]" aria-label="Volver al Inicio — Jose Aguirre" title="Inicio — Jose Aguirre">
                 <img 
                     src="AGUIRRE_LOGO.png" 
                     alt="Jose Aguirre" 
                     style="mix-blend-mode: lighten;"
-                    class="h-10 sm:h-11 w-auto max-w-none object-contain shrink-0"
+                    class="h-11 sm:h-12 w-auto max-w-none object-contain shrink-0"
                     onerror="this.style.display='none'; document.getElementById('logoTypographicFallback').classList.remove('hidden');"
                 >
                 <span id="logoTypographicFallback" class="hidden inline-flex items-baseline text-crisp font-bold text-2xl tracking-tight">
@@ -816,7 +816,6 @@
                 disciplines: 'Dirección Creativa, Indumentaria Oficial, Tipografía Deportiva',
                 summary: 'Diseño oficial del jersey conmemorativo «El Desierto hecho Oro» para la temporada 2026-27 de la Liga Mexicana del Pacífico Banamex.',
                 cardVideo: 'PORTADA_NARANJEROS.mp4.mp4',
-                cardImage: 'https://images.unsplash.com/photo-1508344928928-7165b67de128?auto=format&fit=crop&w=900&h=1125&q=85',
                 heroImage: 'https://images.unsplash.com/photo-1508344928928-7165b67de128?auto=format&fit=crop&w=1600&h=900&q=85',
                 challenge: 'Crear una indumentaria oficial para la Liga Mexicana del Pacífico Banamex capaz de rendir homenaje al legado histórico del club —incluyendo la memoria del campeonato de 1976 bajo el concepto «El Desierto hecho Oro»— y proyectar una estética contemporánea con lectura impecable en estadio y televisión.',
                 solution: 'Se articuló un sistema gráfico deportivo sustentado en proporciones tipográficas sólidas, alto contraste cromático y detalles conmemorativos integrados en la confección textil. Propuesta ganadora y seleccionada oficialmente para la temporada 2026-27.',
@@ -826,7 +825,7 @@
                     { img: 'https://images.unsplash.com/photo-1508344928928-7165b67de128?auto=format&fit=crop&w=900&h=1600&q=85', aspect: '9/16', caption: 'Aplicación principal sobre indumentaria oficial LAMP.' },
                     { img: 'https://images.unsplash.com/photo-1562077772-3bd90403f7f0?auto=format&fit=crop&w=900&h=1125&q=85', aspect: '4/5', caption: 'Detalle de tipografía deportiva y acabados textiles.' },
                     { img: 'https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=900&h=1125&q=85', aspect: '4/5', caption: 'Dirección fotográfica editorial de lanzamiento.' },
-                    { video: 'REEL_NARANJEROS.mp4', aspect: '9/16', caption: 'Reel vertical de lanzamiento (formato 9:16).' },
+                    { video: 'VIDEO_VERTICAL_NARANJEROS.mp4.mp4', aspect: '9/16', caption: 'Reel vertical de lanzamiento (formato 9:16).' },
                     { img: 'https://placehold.co/1600x900/111115/ffffff?text=Foto+Horizontal+16:9', aspect: '16/9', caption: 'Visual panorámico del sistema y jersey oficial.' },
                     { img: 'https://placehold.co/900x900/111115/ffffff?text=Detalle+1', aspect: '1/1', caption: 'Detalle de parche conmemorativo y bordado.' },
                     { img: 'https://placehold.co/900x900/111115/ffffff?text=Detalle+2', aspect: '1/1', caption: 'Etiqueta interior y especificaciones de colección.' }
@@ -1087,7 +1086,7 @@
                 <article onclick="openProject(${index})" class="project-card group aspect-[4/5] w-full cursor-pointer flex items-center justify-center p-6 sm:p-8${project.id === 'naranjeros' ? ' project-card--naranjeros' : ''}" aria-label="${project.title} — ${project.hoverOneLiner}">
                     <!-- Video en bucle 4:5 o fotografía de portada -->
                     ${project.cardVideo
-                        ? `<video src="${project.cardVideo}" poster="${project.cardImage}" autoplay loop muted playsinline preload="auto" class="cover-photo absolute inset-0 z-0 w-full h-full object-cover brightness-[0.82] contrast-105 pointer-events-none"></video>`
+                        ? `<video src="${project.cardVideo}" autoplay loop muted playsinline preload="auto" class="cover-photo absolute inset-0 z-0 w-full h-full object-cover brightness-[0.82] contrast-105 pointer-events-none"></video>`
                         : `<img src="${project.cardImage}" onerror="this.src='https://placehold.co/900x1125/111115/ffffff?text=${encodeURIComponent(project.title)}'" alt="${project.title} — ${project.category}" class="cover-photo absolute inset-0 w-full h-full object-cover brightness-[0.82] contrast-105">`
                     }
                     <!-- Viñeta suave para legibilidad central -->
@@ -1168,7 +1167,7 @@
                 const safeCaption = piece.caption.replace(/'/g, "\\'");
 
                 const mediaHtml = isVideo
-                    ? `<video src="${mediaSrc}" autoplay loop muted playsinline class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"></video>`
+                    ? `<video src="${mediaSrc}" autoplay loop muted playsinline preload="auto" class="w-full h-full object-cover"></video>`
                     : `<img src="${mediaSrc}" onerror="this.src='https://placehold.co/900x1125/111115/ffffff?text=${encodeURIComponent(project.title)}'" alt="${piece.caption}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">`;
 
                 return `
