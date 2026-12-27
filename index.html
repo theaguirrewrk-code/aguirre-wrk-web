@@ -86,6 +86,11 @@
             transition: opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1), transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), filter 0.4s ease;
         }
 
+        .project-card:hover .brand-logo-overlay {
+            opacity: 0;
+            transform: translateY(-6px);
+        }
+
         .project-card:not(.project-card--naranjeros):hover .brand-logo-overlay {
             opacity: 0.14;
             transform: scale(0.95);
@@ -101,16 +106,6 @@
         .project-card:hover .hover-pitch {
             opacity: 1;
             transform: translateY(0);
-        }
-
-        .project-card--naranjeros .hover-pitch {
-            align-items: flex-end;
-            padding-inline: 0.5rem;
-            padding-bottom: clamp(0.5rem, 4%, 1.5rem);
-        }
-
-        .project-card--naranjeros .hover-pitch p {
-            line-height: 1.4;
         }
 
         /* Transición entre vista principal y vista detallada de proyecto */
@@ -158,12 +153,12 @@
         <div class="max-w-7xl mx-auto px-5 sm:px-8 h-20 flex items-center justify-between gap-4">
             
             <!-- Izquierda: Logotipo Oficial 'AGUIRRE_LOGO.png' / wordmark 'aguirre.' como Back to Home -->
-            <a href="#" onclick="showHome(event)" class="flex items-center select-none group py-0 transition-transform duration-300 hover:scale-[1.02] shrink-0 overflow-hidden" aria-label="Volver al Inicio — Jose Aguirre" title="Inicio — Jose Aguirre">
+            <a href="#" onclick="showHome(event)" class="flex items-center shrink-0 py-0 select-none group transition-transform duration-300 hover:scale-[1.02]" aria-label="Volver al Inicio — Jose Aguirre" title="Inicio — Jose Aguirre">
                 <img 
                     src="AGUIRRE_LOGO.png" 
                     alt="Jose Aguirre" 
                     style="mix-blend-mode: lighten;"
-                    class="h-14 sm:h-16 w-auto object-contain scale-125 sm:scale-150 origin-left"
+                    class="h-10 sm:h-11 w-auto max-w-none object-contain shrink-0"
                     onerror="this.style.display='none'; document.getElementById('logoTypographicFallback').classList.remove('hidden');"
                 >
                 <span id="logoTypographicFallback" class="hidden inline-flex items-baseline text-crisp font-bold text-2xl tracking-tight">
@@ -1092,11 +1087,14 @@
                 <article onclick="openProject(${index})" class="project-card group aspect-[4/5] w-full cursor-pointer flex items-center justify-center p-6 sm:p-8${project.id === 'naranjeros' ? ' project-card--naranjeros' : ''}" aria-label="${project.title} — ${project.hoverOneLiner}">
                     <!-- Video en bucle 4:5 o fotografía de portada -->
                     ${project.cardVideo
-                        ? `<video src="${project.cardVideo}" poster="${project.cardImage}" autoplay loop muted playsinline class="cover-photo absolute inset-0 w-full h-full object-cover brightness-[0.82] contrast-105"></video>`
+                        ? `<video src="${project.cardVideo}" poster="${project.cardImage}" autoplay loop muted playsinline preload="auto" class="cover-photo absolute inset-0 z-0 w-full h-full object-cover brightness-[0.82] contrast-105 pointer-events-none"></video>`
                         : `<img src="${project.cardImage}" onerror="this.src='https://placehold.co/900x1125/111115/ffffff?text=${encodeURIComponent(project.title)}'" alt="${project.title} — ${project.category}" class="cover-photo absolute inset-0 w-full h-full object-cover brightness-[0.82] contrast-105">`
                     }
                     <!-- Viñeta suave para legibilidad central -->
-                    <div class="absolute inset-0 bg-obsidian/25 group-hover:bg-obsidian/55 transition-colors duration-500"></div>
+                    ${project.cardVideo
+                        ? '<div class="absolute inset-0 z-[5] bg-black/35 group-hover:bg-black/60 transition-colors duration-500 pointer-events-none"></div>'
+                        : '<div class="absolute inset-0 bg-obsidian/25 group-hover:bg-obsidian/55 transition-colors duration-500"></div>'
+                    }
 
                     <!-- Logotipo / Marca de agua centrado -->
                     <div class="brand-logo-overlay relative z-10 flex items-center justify-center pointer-events-none">
